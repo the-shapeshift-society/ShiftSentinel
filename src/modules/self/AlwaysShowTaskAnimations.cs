@@ -1,8 +1,8 @@
 ﻿using HarmonyLib;
 using Hazel;
-using HydraMenu.network;
+using ShiftSentinel.network;
 
-namespace HydraMenu.modules.self
+namespace ShiftSentinel.modules.self
 {
 	internal class AlwaysShowTaskAnimations : Module
 	{

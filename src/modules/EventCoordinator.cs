@@ -1,15 +1,15 @@
 ﻿using HarmonyLib;
 using Hazel;
-using HydraMenu.assets;
-using HydraMenu.network;
-using HydraMenu.ui.sections;
+using ShiftSentinel.assets;
+using ShiftSentinel.network;
+using ShiftSentinel.ui.sections;
 using Il2CppInterop.Runtime;
 using InnerNet;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace HydraMenu.modules
+namespace ShiftSentinel.modules
 {
 	internal class EventCoordinator
 	{
@@ -94,7 +94,7 @@ namespace HydraMenu.modules
 		{
 			static void Prefix()
 			{
-				Hydra.Log.LogInfo("[Disconnect Logger] Our player was disconnected from the lobby");
+				Shift.Log.LogInfo("[Disconnect Logger] Our player was disconnected from the lobby");
 
 				HostSection.lobbyList.Clear();
 				HostSection.shipList.Clear();
@@ -126,7 +126,7 @@ namespace HydraMenu.modules
 		{
 			static void Prefix(Minigame __instance)
 			{
-				Hydra.Log.LogMessage($"Minigame of type {__instance.GetIl2CppType().Name} was opened");
+				Shift.Log.LogMessage($"Minigame of type {__instance.GetIl2CppType().Name} was opened");
 
 				PublishEvent(OnOpenMinigame, __instance);
 			}
@@ -138,7 +138,7 @@ namespace HydraMenu.modules
 		{
 			static void Postfix(Ladder __instance)
 			{
-				Hydra.Log.LogMessage($"Ladder {__instance.Id} was used");
+				Shift.Log.LogMessage($"Ladder {__instance.Id} was used");
 
 				PublishEvent(OnUseLadder, __instance.Destination);
 			}
@@ -154,7 +154,7 @@ namespace HydraMenu.modules
 				ZiplineConsole console = __instance.lastUsedConsole;
 				if(console == null) return;
 
-				Hydra.Log.LogMessage("Zipline " + (__instance.lastUsedConsole.atTop ? "at top" : "at bottom") + " was used");
+				Shift.Log.LogMessage("Zipline " + (__instance.lastUsedConsole.atTop ? "at top" : "at bottom") + " was used");
 
 				PublishEvent(OnUseZipline, console);
 			}
@@ -171,13 +171,13 @@ namespace HydraMenu.modules
 				if(clientData != null)
 				{
 					PlatformSpecificData platformData = clientData.PlatformData;
-					Hydra.Log.LogMessage($"[PlayerLogger] {clientData.PlayerName} ({__instance.NetId}) joined on {GameAssets.GetPlatformName(platformData.Platform)}. Friendcode {clientData.FriendCode}, PUID {clientData.ProductUserId}");
+					Shift.Log.LogMessage($"[PlayerLogger] {clientData.PlayerName} ({__instance.NetId}) joined on {GameAssets.GetPlatformName(platformData.Platform)}. Friendcode {clientData.FriendCode}, PUID {clientData.ProductUserId}");
 				}
 				else
 				{
 					// We should use NetworkedPlayerInfo::PlayerName instead of PlayerControl::name whenever possible to get the player's name
 					// however if the PlayerControl object has just spawned, then it is unlikely that a NetworkedPlayerInfo object has spawned yet
-					Hydra.Log.LogMessage($"[PlayerLogger] {__instance.name} ({__instance.NetId}) joined.");
+					Shift.Log.LogMessage($"[PlayerLogger] {__instance.name} ({__instance.NetId}) joined.");
 				}
 
 				PublishEvent(OnPlayerJoin, __instance, clientData);
@@ -191,7 +191,7 @@ namespace HydraMenu.modules
 			{
 				if(data.Character == null || data.Character.Data == null) return;
 
-				Hydra.Log.LogInfo($"[Disconnect Logger] {data.Character.Data.PlayerName} was disconnected with reason {reason}");
+				Shift.Log.LogInfo($"[Disconnect Logger] {data.Character.Data.PlayerName} was disconnected with reason {reason}");
 
 				PublishEvent(OnPlayerDisconnect, data, reason);
 			}
@@ -242,17 +242,17 @@ namespace HydraMenu.modules
 
 					if(!inOld && inNew)
 					{
-						Hydra.Log.LogMessage($"{player.Data.PlayerName} entered vent {newVent}");
+						Shift.Log.LogMessage($"{player.Data.PlayerName} entered vent {newVent}");
 						PublishEvent(OnPlayerEnterVent, player, newVent);
 					}
 					else if(inOld && !inNew)
 					{
-						Hydra.Log.LogMessage($"{player.Data.PlayerName} left vent {oldVent}");
+						Shift.Log.LogMessage($"{player.Data.PlayerName} left vent {oldVent}");
 						PublishEvent(OnPlayerExitVent, player, oldVent);
 					}
 					else if(oldVent != newVent)
 					{
-						Hydra.Log.LogMessage($"{player.Data.PlayerName} moved from vent {oldVent} to {newVent}");
+						Shift.Log.LogMessage($"{player.Data.PlayerName} moved from vent {oldVent} to {newVent}");
 						PublishEvent(OnPlayerMoveVent, player, oldVent, newVent);
 					}
 				}
@@ -384,7 +384,7 @@ namespace HydraMenu.modules
 		{
 			static void Postfix(VoteBanSystem __instance, int srcClient, int clientId)
 			{
-				Hydra.Log.LogInfo($"[VotekickLogger] {srcClient} voted to kick out {clientId}");
+				Shift.Log.LogInfo($"[VotekickLogger] {srcClient} voted to kick out {clientId}");
 
 				ClientData source = AmongUsClient.Instance.FindClientById(srcClient);
 				ClientData target = AmongUsClient.Instance.FindClientById(clientId);
@@ -394,7 +394,7 @@ namespace HydraMenu.modules
 				{
 					int voteCount = Utilities.GetVotekickCount(__instance, clientId);
 
-					Hydra.notifications.Send("Votekick Logger", $"{source.PlayerName} has voted to kick you out. ({voteCount}/{VotekickThreshold})");
+					Shift.notifications.Send("Votekick Logger", $"{source.PlayerName} has voted to kick you out. ({voteCount}/{VotekickThreshold})");
 				}
 
 				PublishEvent(OnPlayerVotekick, source, target);
@@ -469,12 +469,12 @@ namespace HydraMenu.modules
 
 				if(operation.HasFlag(HudOverrideSystemOperation.Sabotage))
 				{
-					Hydra.Log.LogMessage($"HudOverride system was sabotaged");
+					Shift.Log.LogMessage($"HudOverride system was sabotaged");
 					PublishEvent(OnHudOverrideSabotage);
 				}
 				else
 				{
-					Hydra.Log.LogMessage($"HudOverride system was repaired");
+					Shift.Log.LogMessage($"HudOverride system was repaired");
 					PublishEvent(OnHudOverrideRepair);
 				}
 			}
@@ -491,12 +491,12 @@ namespace HydraMenu.modules
 
 				if(!wasActive && isActive)
 				{
-					Hydra.Log.LogMessage($"HudOverride system was sabotaged");
+					Shift.Log.LogMessage($"HudOverride system was sabotaged");
 					PublishEvent(OnHudOverrideSabotage);
 				}
 				else if(wasActive && !isActive)
 				{
-					Hydra.Log.LogMessage($"HudOverride system was repaired");
+					Shift.Log.LogMessage($"HudOverride system was repaired");
 					PublishEvent(OnHudOverrideRepair);
 				}
 			}

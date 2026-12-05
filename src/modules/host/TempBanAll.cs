@@ -1,13 +1,13 @@
 ﻿using AmongUs.GameOptions;
 using BepInEx.Unity.IL2CPP.Utils.Collections;
 using HarmonyLib;
-using HydraMenu.network;
+using ShiftSentinel.network;
 using InnerNet;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.ResourceManagement.AsyncOperations;
 
-namespace HydraMenu.modules.host
+namespace ShiftSentinel.modules.host
 {
 	internal class TempBanAll : Module
 	{
@@ -146,7 +146,7 @@ namespace HydraMenu.modules.host
 
 			if(AmongUsClient.Instance.NetworkMode != NetworkModes.LocalGame && !AmongUsClient.Instance.AmHost)
 			{
-				Hydra.notifications.Send("Temp Ban All", "You need to be the host of the lobby in order to use this feature.");
+				Shift.notifications.Send("Temp Ban All", "You need to be the host of the lobby in order to use this feature.");
 				Enabled = false;
 				return;
 			}

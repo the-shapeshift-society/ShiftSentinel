@@ -1,8 +1,8 @@
 ﻿using Hazel;
-using HydraMenu.features;
+using ShiftSentinel.features;
 using System;
 
-namespace HydraMenu.anticheat
+namespace ShiftSentinel.anticheat
 {
 	internal abstract class RpcCheck : IFeature
 	{

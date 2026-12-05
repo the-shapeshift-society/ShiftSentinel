@@ -1,4 +1,4 @@
-﻿namespace HydraMenu.features
+﻿namespace ShiftSentinel.features
 {
 	internal interface IPlayerSpecificToggle
 	{

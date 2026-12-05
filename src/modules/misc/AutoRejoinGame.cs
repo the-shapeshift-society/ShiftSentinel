@@ -1,6 +1,6 @@
 ﻿using HarmonyLib;
 
-namespace HydraMenu.modules.misc
+namespace ShiftSentinel.modules.misc
 {
 	internal class AutoRejoinGame : Module
 	{

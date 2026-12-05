@@ -1,14 +1,14 @@
 ﻿using AmongUs.GameOptions;
 using Hazel;
-using HydraMenu.modules;
-using HydraMenu.network;
+using ShiftSentinel.modules;
+using ShiftSentinel.network;
 using Il2CppInterop.Runtime.InteropTypes.Arrays;
 using InnerNet;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-namespace HydraMenu
+namespace ShiftSentinel
 {
 	internal class Utilities
 	{
@@ -108,23 +108,23 @@ namespace HydraMenu
 
 		public static void AttemptStartMeeting(PlayerControl reporter, NetworkedPlayerInfo target)
 		{
-			Hydra.Log.LogInfo($"Attempting to start a meeting for {reporter.Data.PlayerName}");
+			Shift.Log.LogInfo($"Attempting to start a meeting for {reporter.Data.PlayerName}");
 
 			bool hasAnticheat = IsAnticheatPresent();
 
 			if(hasAnticheat && AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
 			{
-				Hydra.notifications.Send("Start Meeting", "The game must have started in order for this feature to work.");
+				Shift.notifications.Send("Start Meeting", "The game must have started in order for this feature to work.");
 				return;
 			}
 
 			if(AmongUsClient.Instance.AmHost)
 			{
-				Hydra.Log.LogInfo($"We are the host so we can directly use the StartMeeting RPC");
+				Shift.Log.LogInfo($"We are the host so we can directly use the StartMeeting RPC");
 
 				if(ShipStatus.Instance == null)
 				{
-					Hydra.notifications.Send("Start Meeting", "There must be a valid instance of ShipStatus for this feature to work.");
+					Shift.notifications.Send("Start Meeting", "There must be a valid instance of ShipStatus for this feature to work.");
 				}
 				else
 				{
@@ -134,17 +134,17 @@ namespace HydraMenu
 				return;
 			}
 
-			Hydra.Log.LogInfo("We are not the host so we have to use the ReportDeadBody RPC");
+			Shift.Log.LogInfo("We are not the host so we have to use the ReportDeadBody RPC");
 
 			if(hasAnticheat && reporter != PlayerControl.LocalPlayer)
 			{
-				Hydra.notifications.Send("Start Meeting", "You must be the host of the lobby to make another player start a meeting.");
+				Shift.notifications.Send("Start Meeting", "You must be the host of the lobby to make another player start a meeting.");
 				return;
 			}
 
 			if(reporter.Data.IsDead)
 			{
-				Hydra.notifications.Send("Start Meeting", "You can only call meetings or report bodies if you are alive.");
+				Shift.notifications.Send("Start Meeting", "You can only call meetings or report bodies if you are alive.");
 				return;
 			}
 
@@ -152,13 +152,13 @@ namespace HydraMenu
 			{
 				if(!target.IsDead)
 				{
-					Hydra.notifications.Send("Start Meeting", "You can only report bodies of players who have died in this round.");
+					Shift.notifications.Send("Start Meeting", "You can only report bodies of players who have died in this round.");
 					return;
 				}
 
 				if(!DoesDeadBodyExist(target.PlayerId))
 				{
-					Hydra.notifications.Send("Start Meeting", "Unable to find a dead body for this player, you can only report a player's body if they have died this round and their body has not dissolved.");
+					Shift.notifications.Send("Start Meeting", "Unable to find a dead body for this player, you can only report a player's body if they have died this round and their body has not dissolved.");
 					return;
 				}
 			}
@@ -194,19 +194,19 @@ namespace HydraMenu
 			bool hasAnticheat = IsAnticheatPresent();
 			if(hasAnticheat && !AmongUsClient.Instance.AmHost)
 			{
-				Hydra.notifications.Send("Shapeshift Player", "You must be the host of the lobby in order to use this feature.");
+				Shift.notifications.Send("Shapeshift Player", "You must be the host of the lobby in order to use this feature.");
 				return;
 			}
 
 			if(hasAnticheat && AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
 			{
-				Hydra.notifications.Send("Shapeshift Player", "The game must have started for this option to work.");
+				Shift.notifications.Send("Shapeshift Player", "The game must have started for this option to work.");
 				return;
 			}
 
 			if(hasAnticheat && ModuleManager.npiShim.Enabled)
 			{
-				Hydra.notifications.Send("Shapeshift Player", "This feature is unavailable.");
+				Shift.notifications.Send("Shapeshift Player", "This feature is unavailable.");
 				return;
 			}
 
@@ -301,25 +301,25 @@ namespace HydraMenu
 			if(AmongUsClient.Instance.AmHost)
 			{
 				AmongUsClient.Instance.KickPlayer(player.OwnerId, true);
-				Hydra.notifications.Send("Kick Player", $"{player.Data.PlayerName} has been kicked from the game.", 5);
+				Shift.notifications.Send("Kick Player", $"{player.Data.PlayerName} has been kicked from the game.", 5);
 				return;
 			}
 
 			if(player.OwnerId == AmongUsClient.Instance.HostId)
 			{
-				Hydra.notifications.Send("Kick Player", "You are not able to kick out the host of the lobby.");
+				Shift.notifications.Send("Kick Player", "You are not able to kick out the host of the lobby.");
 				return;
 			}
 
 			if(ShipStatus.Instance == null)
 			{
-				Hydra.notifications.Send("Kick Player", "The game must have started in order for this feature to work.");
+				Shift.notifications.Send("Kick Player", "The game must have started in order for this feature to work.");
 				return;
 			}
 
 			if(!IsAnticheatPresent())
 			{
-				Hydra.notifications.Send("Kick Player", "This feature only works in server-authoritative lobbies.");
+				Shift.notifications.Send("Kick Player", "This feature only works in server-authoritative lobbies.");
 				return;
 			}
 
@@ -341,20 +341,20 @@ namespace HydraMenu
 			enterVent.Recycle();
 			bootFromVent.Recycle();
 
-			Hydra.notifications.Send("Kick Player", $"{player.Data.PlayerName} has been kicked from the game.", 5);
+			Shift.notifications.Send("Kick Player", $"{player.Data.PlayerName} has been kicked from the game.", 5);
 		}
 
 		public static void RevivePlayer(PlayerControl player)
 		{
 			if(!AmongUsClient.Instance.AmHost)
 			{
-				Hydra.notifications.Send("Revive", "You must be the host of the lobby in order to use this feature.");
+				Shift.notifications.Send("Revive", "You must be the host of the lobby in order to use this feature.");
 				return;
 			}
 
 			if(AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
 			{
-				Hydra.notifications.Send("Revive", "The game must have started in order for this feature to work.");
+				Shift.notifications.Send("Revive", "The game must have started in order for this feature to work.");
 				return;
 			}
 
@@ -419,13 +419,13 @@ namespace HydraMenu
 
 			if(!AmongUsClient.Instance.AmHost)
 			{
-				Hydra.notifications.Send("Noclip", "You must be the host of the lobby in order to use this feature.");
+				Shift.notifications.Send("Noclip", "You must be the host of the lobby in order to use this feature.");
 				return;
 			}
 
 			if(AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
 			{
-				Hydra.notifications.Send("Noclip", "The game must have started in order for this feature to work.");
+				Shift.notifications.Send("Noclip", "The game must have started in order for this feature to work.");
 				return;
 			}
 
@@ -459,13 +459,13 @@ namespace HydraMenu
 
 			if(!AmongUsClient.Instance.AmHost)
 			{
-				Hydra.notifications.Send("Set Level", "You must be the host of the lobby in order to use this feature.");
+				Shift.notifications.Send("Set Level", "You must be the host of the lobby in order to use this feature.");
 				return;
 			}
 
 			if(AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
 			{
-				Hydra.notifications.Send("Set Level", "The game must have started in order for this feature to work.");
+				Shift.notifications.Send("Set Level", "The game must have started in order for this feature to work.");
 				return;
 			}
 

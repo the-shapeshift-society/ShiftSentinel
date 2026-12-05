@@ -1,4 +1,4 @@
-﻿namespace HydraMenu.ui
+﻿namespace ShiftSentinel.ui
 {
 	public class Notification
 	{

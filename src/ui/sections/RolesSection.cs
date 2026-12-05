@@ -1,8 +1,8 @@
 ﻿using AmongUs.GameOptions;
-using HydraMenu.modules;
+using ShiftSentinel.modules;
 using UnityEngine;
 
-namespace HydraMenu.ui.sections
+namespace ShiftSentinel.ui.sections
 {
 	internal class RolesSection : Section
 	{
@@ -46,7 +46,7 @@ namespace HydraMenu.ui.sections
 
 		public static void UpdateRole(RoleTypes role)
 		{
-			Hydra.Log.LogInfo($"Updating role to {role}");
+			Shift.Log.LogInfo($"Updating role to {role}");
 
 			bool isGhost = RoleManager.IsGhostRole(role);
 
@@ -59,11 +59,11 @@ namespace HydraMenu.ui.sections
 
 			if(AmongUsClient.Instance.AmHost)
 			{
-				Hydra.Log.LogInfo("Since we are host, we can send the SetRole RPC to sync the new role to the server");
+				Shift.Log.LogInfo("Since we are host, we can send the SetRole RPC to sync the new role to the server");
 				PlayerControl.LocalPlayer.RpcSetRole(role, true);
 			}
 
-			Hydra.notifications.Send("Update Role", $"Your role has been updated to {role}.");
+			Shift.notifications.Send("Update Role", $"Your role has been updated to {role}.");
 		}
 	}
 }

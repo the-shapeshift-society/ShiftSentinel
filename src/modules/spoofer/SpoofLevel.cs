@@ -1,7 +1,7 @@
 ﻿using AmongUs.Data;
 using HarmonyLib;
 
-namespace HydraMenu.modules.spoofer
+namespace ShiftSentinel.modules.spoofer
 {
 	internal class SpoofLevel : Module
 	{

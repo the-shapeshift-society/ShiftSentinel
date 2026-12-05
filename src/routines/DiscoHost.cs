@@ -1,10 +1,10 @@
-﻿using HydraMenu.features;
-using HydraMenu.network;
+﻿using ShiftSentinel.features;
+using ShiftSentinel.network;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-namespace HydraMenu.routines
+namespace ShiftSentinel.routines
 {
 	public class DiscoHostRoutine : Routine, IMultiPlayerSpecificToggle, IGlobalPlayerToggle
 	{
@@ -99,14 +99,14 @@ namespace HydraMenu.routines
 		{
 			if(PlayerControl.LocalPlayer == null)
 			{
-				Hydra.notifications.Send("Disco Party", "Disco Party can only be used inside of a game.", 10);
+				Shift.notifications.Send("Disco Party", "Disco Party can only be used inside of a game.", 10);
 				Enabled = false;
 				return;
 			}
 
 			if(Utilities.IsAnticheatPresent() && !AmongUsClient.Instance.AmHost)
 			{
-				Hydra.notifications.Send("Disco Party", "Disco Party can only be used if you are the host of the lobby.", 10);
+				Shift.notifications.Send("Disco Party", "Disco Party can only be used if you are the host of the lobby.", 10);
 				Enabled = false;
 				return;
 			}

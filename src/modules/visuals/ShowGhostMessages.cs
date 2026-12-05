@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace HydraMenu.modules.visuals
+namespace ShiftSentinel.modules.visuals
 {
 	internal class ShowGhostMessages : Module
 	{

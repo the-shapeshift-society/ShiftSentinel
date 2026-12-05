@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace HydraMenu.assets
+namespace ShiftSentinel.assets
 {
 	internal class MapAssets
 	{

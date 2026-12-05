@@ -1,12 +1,12 @@
 ﻿using AmongUs.InnerNet.GameDataMessages;
 using HarmonyLib;
 using Hazel;
-using HydraMenu.anticheat.gamedata;
-using HydraMenu.anticheat.rpc;
+using ShiftSentinel.anticheat.gamedata;
+using ShiftSentinel.anticheat.rpc;
 using System;
 using System.Collections.Generic;
 
-namespace HydraMenu.anticheat
+namespace ShiftSentinel.anticheat
 {
 	internal class Anticheat
 	{
@@ -141,12 +141,12 @@ namespace HydraMenu.anticheat
 		{
 			// Sanity check, make sure that we are not flagging ourselves
 			// On servers without net object impersonation checks, it may be possible to send an invalid RPC on the behalf of the host
-			// which would result in Hydra Anticheat flagging ourselves and banning us from our own lobby
+			// which would result in ShiftSentinel Anticheat flagging ourselves and banning us from our own lobby
 			if(player == PlayerControl.LocalPlayer) return;
 
 			if(sendNotification)
 			{
-				Hydra.notifications.Send("Anticheat", reason, NotificationDuration);
+				Shift.notifications.Send("Anticheat", reason, NotificationDuration);
 			}
 
 			if(AmongUsClient.Instance.AmHost && shouldPunish)
@@ -160,7 +160,7 @@ namespace HydraMenu.anticheat
 		{
 			if(sendNotification)
 			{
-				Hydra.notifications.Send("Anticheat", reason, NotificationDuration);
+				Shift.notifications.Send("Anticheat", reason, NotificationDuration);
 			}
 		}
 
@@ -173,7 +173,7 @@ namespace HydraMenu.anticheat
 
 				case Punishments.Kick:
 				case Punishments.ErrorKick:
-					Hydra.Log.LogMessage($"{player.Data.PlayerName} was kicked by Hydra Anticheat for hacking");
+					Shift.Log.LogMessage($"{player.Data.PlayerName} was kicked by ShiftSentinel Anticheat for hacking");
 
 					// The vanilla anticheat prevents using the ErrorKick method if the game has not started yet
 					if(punishment == Punishments.Kick || AmongUsClient.Instance.GameState != InnerNet.InnerNetClient.GameStates.Started)
@@ -192,7 +192,7 @@ namespace HydraMenu.anticheat
 					break;
 
 				case Punishments.Ban:
-					Hydra.Log.LogMessage($"{player.Data.PlayerName} was automatically banned by Hydra Anticheat for hacking");
+					Shift.Log.LogMessage($"{player.Data.PlayerName} was automatically banned by ShiftSentinel Anticheat for hacking");
 					AmongUsClient.Instance.KickPlayer(player.OwnerId, true);
 					break;
 			}

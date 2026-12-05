@@ -1,6 +1,6 @@
 ﻿using HarmonyLib;
 
-namespace HydraMenu.modules.roles
+namespace ShiftSentinel.modules.roles
 {
 	internal class NoSabotageCooldown : Module
 	{

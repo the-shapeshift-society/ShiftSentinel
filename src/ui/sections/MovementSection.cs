@@ -1,8 +1,8 @@
-﻿using HydraMenu.modules;
+﻿using ShiftSentinel.modules;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace HydraMenu.ui.sections
+namespace ShiftSentinel.ui.sections
 {
 	internal class MovementSection : Section
 	{
@@ -41,7 +41,7 @@ namespace HydraMenu.ui.sections
 		{
 			if(PlayerControl.LocalPlayer == null)
 			{
-				Hydra.notifications.Send("Teleport", "This option can only be used inside of a game.");
+				Shift.notifications.Send("Teleport", "This option can only be used inside of a game.");
 				return;
 			}
 

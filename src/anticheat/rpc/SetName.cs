@@ -1,6 +1,6 @@
 ﻿using Hazel;
 
-namespace HydraMenu.anticheat.rpc
+namespace ShiftSentinel.anticheat.rpc
 {
 	internal class SetName : RpcCheck
 	{

@@ -1,10 +1,10 @@
 ﻿using BepInEx.Unity.IL2CPP.Utils.Collections;
 using HarmonyLib;
-using HydraMenu.network;
+using ShiftSentinel.network;
 using System.Collections;
 using UnityEngine;
 
-namespace HydraMenu.modules.roles
+namespace ShiftSentinel.modules.roles
 {
 	internal class NoPhantomAnimation : Module
 	{
@@ -53,12 +53,12 @@ namespace HydraMenu.modules.roles
 			PhantomRole role = PlayerControl.LocalPlayer.Data.Role.TryCast<PhantomRole>();
 			if(role == null)
 			{
-				Hydra.Log.LogWarning("Our player started the phantom animation when our role is not Phantom");
+				Shift.Log.LogWarning("Our player started the phantom animation when our role is not Phantom");
 				yield break;
 			}
 
 			// We need to pause our NetTransform or our player will end up back to our old position once we move
-			Hydra.Log.LogInfo($"Phantom vanish animation started, teleporting ourself to the void");
+			Shift.Log.LogInfo($"Phantom vanish animation started, teleporting ourself to the void");
 			PlayerControl.LocalPlayer.NetTransform.SetPaused(true);
 			PlayerControl.LocalPlayer.NetTransform.sendQueue.Clear();
 			PlayerControl.LocalPlayer.NetTransform.ClearDirtyBits();
@@ -73,7 +73,7 @@ namespace HydraMenu.modules.roles
 			// We have to use a hardcoded time here to account for ping differences, and for the little animation at the end of the vanish poof
 			yield return Effects.Wait(0.75f);
 
-			Hydra.Log.LogInfo("Phantom vanish animation ended, unpausing our CustomNetworkTransform");
+			Shift.Log.LogInfo("Phantom vanish animation ended, unpausing our CustomNetworkTransform");
 			PlayerControl.LocalPlayer.NetTransform.SetPaused(false);
 		}
 	}

@@ -1,6 +1,6 @@
 ﻿using HarmonyLib;
 
-namespace HydraMenu.modules.self
+namespace ShiftSentinel.modules.self
 {
 	internal class SpeedModifier : Module
 	{

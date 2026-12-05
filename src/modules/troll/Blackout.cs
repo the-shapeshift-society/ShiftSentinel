@@ -1,8 +1,8 @@
 ﻿using AmongUs.GameOptions;
-using HydraMenu.network;
+using ShiftSentinel.network;
 using Il2CppInterop.Runtime.InteropTypes.Arrays;
 
-namespace HydraMenu.modules.troll
+namespace ShiftSentinel.modules.troll
 {
 	internal class Blackout : Module
 	{
@@ -22,7 +22,7 @@ namespace HydraMenu.modules.troll
 		private void OnGameStart()
 		{
 			if(AmongUsClient.Instance.AmHost || method != BlackoutMethods.DespawnPlayerPhysics) return;
-			Hydra.Log.LogMessage($"Using despawn PlayerPhysics blackout method");
+			Shift.Log.LogMessage($"Using despawn PlayerPhysics blackout method");
 
 			BatchedMessage batch = new BatchedMessage(AmongUsClient.Instance.HostId);
 			batch.QueueDespawn(PlayerControl.LocalPlayer.MyPhysics);
@@ -40,7 +40,7 @@ namespace HydraMenu.modules.troll
 		{
 			EventCoordinator.OnGameStart += OnGameStart;
 
-			Hydra.notifications.Send("Blackout", "Blackout has been enabled. This will freeze all players on a black screen when the game starts.");
+			Shift.notifications.Send("Blackout", "Blackout has been enabled. This will freeze all players on a black screen when the game starts.");
 		}
 
 		protected override void OnDisable()

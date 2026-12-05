@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace HydraMenu.routines
+namespace ShiftSentinel.routines
 {
 	public class ReportBodySpam : Routine
 	{
@@ -31,14 +31,14 @@ namespace HydraMenu.routines
 		{
 			if(PlayerControl.LocalPlayer == null || ShipStatus.Instance == null)
 			{
-				Hydra.notifications.Send("Report Body Spam", "Report Body Spam can only be used once the game has started.", 10);
+				Shift.notifications.Send("Report Body Spam", "Report Body Spam can only be used once the game has started.", 10);
 				Enabled = false;
 				return;
 			}
 
 			if(!AmongUsClient.Instance.AmHost)
 			{
-				Hydra.notifications.Send("Report Body Spam", "Report Body Spam can only be used if you are the host of the lobby.", 10);
+				Shift.notifications.Send("Report Body Spam", "Report Body Spam can only be used if you are the host of the lobby.", 10);
 				Enabled = false;
 				return;
 			}

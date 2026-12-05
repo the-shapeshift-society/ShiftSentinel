@@ -1,10 +1,10 @@
 ﻿using Hazel;
-using HydraMenu.features;
-using HydraMenu.network;
+using ShiftSentinel.features;
+using ShiftSentinel.network;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace HydraMenu.modules.host
+namespace ShiftSentinel.modules.host
 {
 	internal class VoteImmune : Module, IMultiPlayerSpecificToggle
 	{
@@ -16,14 +16,14 @@ namespace HydraMenu.modules.host
 		{
 			if(votee == null || !targets.Contains(votee.Object.GetHashCode())) return;
 
-			Hydra.Log.LogMessage($"{voter.PlayerName} voted for a vote immune player, changing their vote to Skip");
+			Shift.Log.LogMessage($"{voter.PlayerName} voted for a vote immune player, changing their vote to Skip");
 
 			// Find the player that voted for the vote immune player, and make them change their vote to Skip
 			// Democracy at its finest :P
 			PlayerVoteArea voteArea = MeetingHud.Instance.playerStates.FirstOrDefault(area => area.PlayerId == voter.PlayerId);
 			if(voteArea == null)
 			{
-				Hydra.Log.LogError($"Failed to find VoteState for {voter.PlayerName}");
+				Shift.Log.LogError($"Failed to find VoteState for {voter.PlayerName}");
 				return;
 			}
 
@@ -33,7 +33,7 @@ namespace HydraMenu.modules.host
 			// then make the host override their stored VoteStates
 			if(!AmongUsClient.Instance.AmHost && !Utilities.IsAnticheatPresent())
 			{
-				Hydra.Log.LogMessage("Overriding the host's stored VoteState");
+				Shift.Log.LogMessage("Overriding the host's stored VoteState");
 
 				MessageWriter writer = MessageWriter.Get(SendOption.None);
 				writer.WritePacked(1); // VoteStates length

@@ -1,7 +1,7 @@
-﻿using HydraMenu.network;
+﻿using ShiftSentinel.network;
 using UnityEngine;
 
-namespace HydraMenu.routines
+namespace ShiftSentinel.routines
 {
 	public class AutoTriggerSporesRoutine : Routine
 	{
@@ -34,14 +34,14 @@ namespace HydraMenu.routines
 		{
 			if(ShipStatus.Instance == null)
 			{
-				Hydra.notifications.Send("Trigger Spores", "Auto-Trigger Spores can only be used if the game has started.", 10);
+				Shift.notifications.Send("Trigger Spores", "Auto-Trigger Spores can only be used if the game has started.", 10);
 				Enabled = false;
 				return;
 			}
 
 			if(Utilities.GetCurrentMap() != MapNames.Fungle)
 			{
-				Hydra.notifications.Send("Trigger Spores", "Auto-Trigger Spores can only be used in The Fungle.", 10);
+				Shift.notifications.Send("Trigger Spores", "Auto-Trigger Spores can only be used in The Fungle.", 10);
 				Enabled = false;
 				return;
 			}

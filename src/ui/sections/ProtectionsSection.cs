@@ -1,7 +1,7 @@
-﻿using HydraMenu.modules;
+﻿using ShiftSentinel.modules;
 using UnityEngine;
 
-namespace HydraMenu.ui.sections
+namespace ShiftSentinel.ui.sections
 {
 	internal class ProtectionsSection : Section
 	{

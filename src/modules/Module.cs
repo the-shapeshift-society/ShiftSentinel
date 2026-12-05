@@ -1,11 +1,11 @@
-﻿using HydraMenu.features;
+﻿using ShiftSentinel.features;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Text.Json;
 
-namespace HydraMenu.modules
+namespace ShiftSentinel.modules
 {
 	internal abstract class Module : IFeature
 	{
@@ -41,13 +41,13 @@ namespace HydraMenu.modules
 		protected virtual void OnEnable()
 		{
 			// Handle module incompatibilities
-			if(Hydra.modules != null)
+			if(Shift.modules != null)
 			{
-				foreach(Module module in Hydra.modules.moduleList)
+				foreach(Module module in Shift.modules.moduleList)
 				{
 					if(!incompatibilities.Contains(module.GetType()) || !module.Enabled) continue;
 
-					Hydra.notifications.Send(name, $"The module {module.name} is incompatible with this module, so it has been disabled.", 5);
+					Shift.notifications.Send(name, $"The module {module.name} is incompatible with this module, so it has been disabled.", 5);
 					module.Enabled = false;
 				}
 			}
@@ -79,7 +79,7 @@ namespace HydraMenu.modules
 				PropertyInfo property = type.GetProperty(propertyName);
 				if(property == null)
 				{
-					Hydra.Log.LogWarning($"Config has setting {propertyName} for module {name} when this module has no such setting");
+					Shift.Log.LogWarning($"Config has setting {propertyName} for module {name} when this module has no such setting");
 					continue;
 				}
 

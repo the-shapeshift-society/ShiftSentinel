@@ -1,7 +1,7 @@
 ﻿using AmongUs.GameOptions;
 using BepInEx.Unity.IL2CPP.Utils.Collections;
-using HydraMenu.modules;
-using HydraMenu.network;
+using ShiftSentinel.modules;
+using ShiftSentinel.network;
 using InnerNet;
 using System;
 using System.Collections;
@@ -10,7 +10,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.ResourceManagement.AsyncOperations;
 
-namespace HydraMenu.ui.sections
+namespace ShiftSentinel.ui.sections
 {
 	internal class HostSection : Section
 	{
@@ -76,7 +76,7 @@ namespace HydraMenu.ui.sections
 				ModuleManager.disableGameEnd.Enabled = false;
 
 				GameManager.Instance.RpcEndGame(GameOverReason.CrewmatesByTask, false);
-				Hydra.notifications.Send("Game Finished", "You ended the game with a crewmate victory.", 5);
+				Shift.notifications.Send("Game Finished", "You ended the game with a crewmate victory.", 5);
 			}
 
 			if(GUILayout.Button("Force Imposter Victory"))
@@ -85,7 +85,7 @@ namespace HydraMenu.ui.sections
 				ModuleManager.disableGameEnd.Enabled = false;
 
 				GameManager.Instance.RpcEndGame(GameOverReason.ImpostorsByKill, false);
-				Hydra.notifications.Send("Game Finished", "You ended the game with an imposter victory.", 5);
+				Shift.notifications.Send("Game Finished", "You ended the game with an imposter victory.", 5);
 			}
 			GUILayout.EndHorizontal();
 
@@ -133,9 +133,9 @@ namespace HydraMenu.ui.sections
 			GUILayout.Space(5);
 			GUILayout.Label("Meeting Controls:");
 			Controls.FeatureToggle(ModuleManager.disableMeetings, "Disable Meetings");
-			Controls.FeatureToggle(Hydra.routines.reportBodySpam, "Spam Report Bodies");
+			Controls.FeatureToggle(Shift.routines.reportBodySpam, "Spam Report Bodies");
 			Controls.PlayerSpecificToggle("Vote Immune", ModuleManager.voteImmune, PlayerControl.LocalPlayer);
-			Controls.GlobalPlayerSpecificToggle("Spam Votes", Hydra.routines.voteSpammer);
+			Controls.GlobalPlayerSpecificToggle("Spam Votes", Shift.routines.voteSpammer);
 
 			if(GUILayout.Button("Close Meeting"))
 			{
@@ -178,10 +178,10 @@ namespace HydraMenu.ui.sections
 				batch.FinishBatch();
 			}
 
-			Controls.GlobalPlayerSpecificToggle("Disco Party", Hydra.routines.discoHost);
+			Controls.GlobalPlayerSpecificToggle("Disco Party", Shift.routines.discoHost);
 
-			GUILayout.Label($"Color randomization delay: {Hydra.routines.discoHost.RandomizationDelay:F2}s");
-			Hydra.routines.discoHost.RandomizationDelay = GUILayout.HorizontalSlider(Hydra.routines.discoHost.RandomizationDelay, 0.1f, 2.0f);
+			GUILayout.Label($"Color randomization delay: {Shift.routines.discoHost.RandomizationDelay:F2}s");
+			Shift.routines.discoHost.RandomizationDelay = GUILayout.HorizontalSlider(Shift.routines.discoHost.RandomizationDelay, 0.1f, 2.0f);
 		}
 
 		private void ForceStartGame()
@@ -189,7 +189,7 @@ namespace HydraMenu.ui.sections
 			// Local lobbies are the only lobbies where we can start the game without host
 			if(AmongUsClient.Instance.NetworkMode != NetworkModes.LocalGame && !AmongUsClient.Instance.AmHost)
 			{
-				Hydra.notifications.Send("Start Game", "This feature can only be used if you are the host of the lobby.");
+				Shift.notifications.Send("Start Game", "This feature can only be used if you are the host of the lobby.");
 				return;
 			}
 
@@ -197,7 +197,7 @@ namespace HydraMenu.ui.sections
 			// If we attempt to start the game twice, then all players will send another ClientReady message, and the entire lobby will be kicked
 			if(AmongUsClient.Instance.GameState == InnerNetClient.GameStates.Started && Utilities.IsAnticheatPresent())
 			{
-				Hydra.notifications.Send("Start Game", "The game has already been started.");
+				Shift.notifications.Send("Start Game", "The game has already been started.");
 				return;
 			}
 
@@ -215,7 +215,7 @@ namespace HydraMenu.ui.sections
 		{
 			if(PlayerControl.LocalPlayer == null)
 			{
-				Hydra.notifications.Send("Murder Player", "This option can only be used inside of a game.");
+				Shift.notifications.Send("Murder Player", "This option can only be used inside of a game.");
 				return;
 			}
 
@@ -223,13 +223,13 @@ namespace HydraMenu.ui.sections
 
 			if(hasAnticheat && AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
 			{
-				Hydra.notifications.Send("Murder Player", "This feature can only be used once the game has started.");
+				Shift.notifications.Send("Murder Player", "This feature can only be used once the game has started.");
 				return;
 			}
 
 			if(hasAnticheat && !AmongUsClient.Instance.AmHost)
 			{
-				Hydra.notifications.Send("Murder Player", "This feature can only be used if you are the host of the lobby.");
+				Shift.notifications.Send("Murder Player", "This feature can only be used if you are the host of the lobby.");
 				return;
 			}
 
@@ -254,18 +254,18 @@ namespace HydraMenu.ui.sections
 
 		private static void SpawnLobby()
 		{
-			Hydra.Log.LogInfo($"Attempting to spawn lobby");
+			Shift.Log.LogInfo($"Attempting to spawn lobby");
 
 			if(Utilities.IsAnticheatPresent() && !AmongUsClient.Instance.AmHost)
 			{
-				Hydra.notifications.Send("Spawn Lobby", "This feature can only be used if you are the host of the lobby.");
+				Shift.notifications.Send("Spawn Lobby", "This feature can only be used if you are the host of the lobby.");
 				return;
 			}
 
 			InnerNetObject lobbyPrefab = AmongUsClient.Instance.NonAddressableSpawnableObjects.First((obj) => obj.SpawnId == (uint)SpawnType.LobbyBehavior);
 			if(lobbyPrefab == null)
 			{
-				Hydra.Log.LogError($"Failed to find LobbyBehavior prefab in NonAddressableSpawnableObjects");
+				Shift.Log.LogError($"Failed to find LobbyBehavior prefab in NonAddressableSpawnableObjects");
 				return;
 			}
 
@@ -275,41 +275,41 @@ namespace HydraMenu.ui.sections
 			batch.QueueSpawn(lobby, -2, SpawnFlags.None);
 			batch.FinishBatch();
 
-			Hydra.notifications.Send("Spawn Lobby", "A new instance of the lobby has been spawned.", 5);
+			Shift.notifications.Send("Spawn Lobby", "A new instance of the lobby has been spawned.", 5);
 		}
 
 		private static void DespawnLobby()
 		{
-			Hydra.Log.LogInfo($"Attempting to despawn lobby");
+			Shift.Log.LogInfo($"Attempting to despawn lobby");
 
 			if(Utilities.IsAnticheatPresent() && !AmongUsClient.Instance.AmHost)
 			{
-				Hydra.notifications.Send("Despawn Lobby", "This feature can only be used if you are the host of the lobby.");
+				Shift.notifications.Send("Despawn Lobby", "This feature can only be used if you are the host of the lobby.");
 				return;
 			}
 
 			if(lobbyList.Count == 0)
 			{
-				Hydra.notifications.Send("Despawn Lobby", "The lobby map has already been despawned.", 10);
+				Shift.notifications.Send("Despawn Lobby", "The lobby map has already been despawned.", 10);
 				return;
 			}
 
 			InnerNetObject lobby = lobbyList.Dequeue();
 			lobby.Despawn();
 
-			Hydra.notifications.Send("Despawn Lobby", "The lobby map has been despawned.", 5);
+			Shift.notifications.Send("Despawn Lobby", "The lobby map has been despawned.", 5);
 		}
 
 		public static IEnumerator SpawnMap(byte mapId)
 		{
-			Hydra.Log.LogInfo($"Attempting to spawn in map id {mapId}");
+			Shift.Log.LogInfo($"Attempting to spawn in map id {mapId}");
 
 			// The Utilities::IsAnticheatPresent function does not work perfectly here
 			// We are able to spawn in any maps we want without host in local, or even skeld.net lobbies
 			// however +25 modded protocol lobbies, while having much of their anticheat checks disabled, still has checks against non-hosts sending spawn messages
 			if(Utilities.IsAnticheatPresent() && !AmongUsClient.Instance.AmHost)
 			{
-				Hydra.notifications.Send("Spawn Map", "This feature can only be used if you are the host of the lobby.");
+				Shift.notifications.Send("Spawn Map", "This feature can only be used if you are the host of the lobby.");
 				yield break;
 			}
 
@@ -322,42 +322,42 @@ namespace HydraMenu.ui.sections
 			batch.QueueSpawn(ship, -2, SpawnFlags.None);
 			batch.FinishBatch();
 
-			Hydra.notifications.Send("Spawn Map", $"{(MapNames)mapId} has been spawned.", 5);
+			Shift.notifications.Send("Spawn Map", $"{(MapNames)mapId} has been spawned.", 5);
 		}
 
 		private static void DespawnMap()
 		{
-			Hydra.Log.LogInfo($"Attempting to despawn map");
+			Shift.Log.LogInfo($"Attempting to despawn map");
 
 			if(Utilities.IsAnticheatPresent() && !AmongUsClient.Instance.AmHost)
 			{
-				Hydra.notifications.Send("Despawn Map", "This feature can only be used if you are the host of the lobby.");
+				Shift.notifications.Send("Despawn Map", "This feature can only be used if you are the host of the lobby.");
 				return;
 			}
 
 			if(shipList.Count == 0)
 			{
-				Hydra.notifications.Send("Despawn Map", "The current map has already been despawned.", 10);
+				Shift.notifications.Send("Despawn Map", "The current map has already been despawned.", 10);
 				return;
 			}
 
 			InnerNetObject ship = shipList.Dequeue();
 			ship.Despawn();
 
-			Hydra.notifications.Send("Despawn Map", "The current map has been despawned.", 5);
+			Shift.notifications.Send("Despawn Map", "The current map has been despawned.", 5);
 		}
 
 		private void CloseMeeting()
 		{
 			if(Utilities.IsAnticheatPresent() && !AmongUsClient.Instance.AmHost)
 			{
-				Hydra.notifications.Send("Close Meeting", "This feature can only be used if you are the host of the lobby.");
+				Shift.notifications.Send("Close Meeting", "This feature can only be used if you are the host of the lobby.");
 				return;
 			}
 
 			if(MeetingHud.Instance == null)
 			{
-				Hydra.notifications.Send("Close Meeting", "This option can only be during a meeting.");
+				Shift.notifications.Send("Close Meeting", "This option can only be during a meeting.");
 				return;
 			}
 
@@ -372,19 +372,19 @@ namespace HydraMenu.ui.sections
 			bool hasAnticheat = Utilities.IsAnticheatPresent();
 			if(hasAnticheat && !AmongUsClient.Instance.AmHost)
 			{
-				Hydra.notifications.Send("Shapeshift Player", "You must be the host of the lobby in order to use this feature.");
+				Shift.notifications.Send("Shapeshift Player", "You must be the host of the lobby in order to use this feature.");
 				return;
 			}
 
 			if(hasAnticheat && AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
 			{
-				Hydra.notifications.Send("Shapeshift Player", "The game must have started for this option to work.");
+				Shift.notifications.Send("Shapeshift Player", "The game must have started for this option to work.");
 				return;
 			}
 
 			if(hasAnticheat && ModuleManager.npiShim.Enabled)
 			{
-				Hydra.notifications.Send("Shapeshift Player", "This feature is unavailable.");
+				Shift.notifications.Send("Shapeshift Player", "This feature is unavailable.");
 				return;
 			}
 
@@ -425,19 +425,19 @@ namespace HydraMenu.ui.sections
 			bool hasAnticheat = Utilities.IsAnticheatPresent();
 			if(hasAnticheat && !AmongUsClient.Instance.AmHost)
 			{
-				Hydra.notifications.Send("Shapeshift Player", "You must be the host of the lobby in order to use this feature.");
+				Shift.notifications.Send("Shapeshift Player", "You must be the host of the lobby in order to use this feature.");
 				return;
 			}
 
 			if(hasAnticheat && AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
 			{
-				Hydra.notifications.Send("Shapeshift Player", "The game must have started for this option to work.");
+				Shift.notifications.Send("Shapeshift Player", "The game must have started for this option to work.");
 				return;
 			}
 
 			if(hasAnticheat && ModuleManager.npiShim.Enabled)
 			{
-				Hydra.notifications.Send("Shapeshift Player", "This feature is unavailable.");
+				Shift.notifications.Send("Shapeshift Player", "This feature is unavailable.");
 				return;
 			}
 

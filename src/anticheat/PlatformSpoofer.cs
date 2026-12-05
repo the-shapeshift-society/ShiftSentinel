@@ -1,8 +1,8 @@
 ﻿using HarmonyLib;
-using HydraMenu.assets;
+using ShiftSentinel.assets;
 using InnerNet;
 
-namespace HydraMenu.anticheat
+namespace ShiftSentinel.anticheat
 {
 	internal class PlatformSpoofer
 	{

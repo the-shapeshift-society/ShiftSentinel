@@ -1,14 +1,14 @@
 ﻿using AmongUs.Data;
 using AmongUs.GameOptions;
-using HydraMenu.assets;
-using HydraMenu.modules;
-using HydraMenu.network;
+using ShiftSentinel.assets;
+using ShiftSentinel.modules;
+using ShiftSentinel.network;
 using InnerNet;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace HydraMenu.ui.sections
+namespace ShiftSentinel.ui.sections
 {
 	internal class PlayersSection : Section
 	{
@@ -155,14 +155,14 @@ namespace HydraMenu.ui.sections
 			GUILayout.Label(playerInfo);
 
 			Controls.PlayerSpecificToggle("Spectate", ModuleManager.spectatePlayer, target);
-			Controls.PlayerSpecificToggle("Pet Player", Hydra.routines.petPlayer, target);
-			Controls.PlayerSpecificToggle("Follow", Hydra.routines.playerFollower, target);
-			Controls.PlayerSpecificToggle("Place in Jail", Hydra.routines.jailPlayer, target);
-			Controls.PlayerSpecificToggle("Spam Teleports", Hydra.routines.teleportSpammer, target);
+			Controls.PlayerSpecificToggle("Pet Player", Shift.routines.petPlayer, target);
+			Controls.PlayerSpecificToggle("Follow", Shift.routines.playerFollower, target);
+			Controls.PlayerSpecificToggle("Place in Jail", Shift.routines.jailPlayer, target);
+			Controls.PlayerSpecificToggle("Spam Teleports", Shift.routines.teleportSpammer, target);
 
 			if(!hasAnticheat)
 			{
-				Controls.PlayerSpecificToggle("Spam Zipline", Hydra.routines.ziplineSpammer, target);
+				Controls.PlayerSpecificToggle("Spam Zipline", Shift.routines.ziplineSpammer, target);
 			}
 
 			Controls.PlayerSpecificToggle("Whisper", ModuleManager.whisper, target);
@@ -205,7 +205,7 @@ namespace HydraMenu.ui.sections
 			{
 				VoteBanSystem.Instance.CmdAddVote(target.OwnerId);
 
-				Hydra.notifications.Send("Votekick Player", $"{target.Data.PlayerName} has been votekicked. ({Utilities.GetVotekickCount(VoteBanSystem.Instance, target.OwnerId)}/3)");
+				Shift.notifications.Send("Votekick Player", $"{target.Data.PlayerName} has been votekicked. ({Utilities.GetVotekickCount(VoteBanSystem.Instance, target.OwnerId)}/3)");
 			}
 
 			if(GUILayout.Button("Kick Player"))
@@ -227,10 +227,10 @@ namespace HydraMenu.ui.sections
 			GUILayout.Label("Host Only Features:" + (AmongUsClient.Instance.AmHost ? "" : "\n(Using these will get you kicked!)"));
 
 			Controls.PlayerSpecificToggle("Auto Report Bodies As", ModuleManager.autoReportBodies, target);
-			Controls.PlayerSpecificToggle("Disco Mode", Hydra.routines.discoHost, target);
-			Controls.PlayerSpecificToggle("Infinite Role Cooldown", Hydra.routines.infiniteRoleCooldown, target);
+			Controls.PlayerSpecificToggle("Disco Mode", Shift.routines.discoHost, target);
+			Controls.PlayerSpecificToggle("Infinite Role Cooldown", Shift.routines.infiniteRoleCooldown, target);
 			Controls.PlayerSpecificToggle("Vote Immune", ModuleManager.voteImmune, target);
-			Controls.PlayerSpecificToggle("Spam Votes As", Hydra.routines.voteSpammer, target);
+			Controls.PlayerSpecificToggle("Spam Votes As", Shift.routines.voteSpammer, target);
 
 			if(GUILayout.Button("Revive Player"))
 			{
@@ -400,13 +400,13 @@ namespace HydraMenu.ui.sections
 			bool hasAnticheat = Utilities.IsAnticheatPresent();
 			if(hasAnticheat && !AmongUsClient.Instance.AmHost)
 			{
-				Hydra.notifications.Send("Assign Tasks", "You must be the host of the lobby in order to use this feature.");
+				Shift.notifications.Send("Assign Tasks", "You must be the host of the lobby in order to use this feature.");
 				return;
 			}
 
 			target.Data.RpcSetTasks(tasks);
 
-			Hydra.notifications.Send("Assign Tasks", $"Assigned {target.Data.PlayerName} {tasks.Length} tasks.", 5f);
+			Shift.notifications.Send("Assign Tasks", $"Assigned {target.Data.PlayerName} {tasks.Length} tasks.", 5f);
 		}
 
 		private void AttemptMurder(PlayerControl target)
@@ -415,43 +415,43 @@ namespace HydraMenu.ui.sections
 
 			if(hasAnticheat && AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
 			{
-				Hydra.notifications.Send("Murder Player", $"You can only kill players once the game has started.");
+				Shift.notifications.Send("Murder Player", $"You can only kill players once the game has started.");
 				return;
 			}
 
 			if(AmongUsClient.Instance.AmHost)
 			{
-				Hydra.Log.LogInfo($"Attempting to murder {target.Data.PlayerName}, we are the host so we can use the MurderPlayer RPC");
+				Shift.Log.LogInfo($"Attempting to murder {target.Data.PlayerName}, we are the host so we can use the MurderPlayer RPC");
 				PlayerControl.LocalPlayer.RpcMurderPlayer(target, true);
-				Hydra.notifications.Send("Murder Player", $"Killed {target.Data.PlayerName}.", 5);
+				Shift.notifications.Send("Murder Player", $"Killed {target.Data.PlayerName}.", 5);
 				return;
 			}
 
 			if(!hasAnticheat)
 			{
-				Hydra.Log.LogInfo($"Attempting to murder {target.Data.PlayerName}, we are are in a host-authoritative lobby so we can use the MurderPlayer RPC");
+				Shift.Log.LogInfo($"Attempting to murder {target.Data.PlayerName}, we are are in a host-authoritative lobby so we can use the MurderPlayer RPC");
 				PlayerControl.LocalPlayer.RpcMurderPlayer(target, true);
-				Hydra.notifications.Send("Murder Player", $"Killed {target.Data.PlayerName}.", 5);
+				Shift.notifications.Send("Murder Player", $"Killed {target.Data.PlayerName}.", 5);
 				return;
 			}
 
-			Hydra.Log.LogInfo($"Attempting to kill {target.Data.PlayerName}, we are not the host so we have to use the CheckMurder RPC");
+			Shift.Log.LogInfo($"Attempting to kill {target.Data.PlayerName}, we are not the host so we have to use the CheckMurder RPC");
 
 			// The CheckMurder RPC handler will not authorize kills if you are not the imposter, or you are inside a meeting
 			// There are more checks, but I do not think it is worth adding them all here
 			if(!RoleManager.IsImpostorRole(PlayerControl.LocalPlayer.Data.RoleType))
 			{
-				Hydra.notifications.Send("Murder Player", "You can only murder players when you are an Impostor, unless you are the host of the lobby.");
+				Shift.notifications.Send("Murder Player", "You can only murder players when you are an Impostor, unless you are the host of the lobby.");
 				return;
 			}
 
 			if(MeetingHud.Instance != null)
 			{
-				Hydra.notifications.Send("Murder Player", "You can only murder players outside of meetings, unless you are the host of the lobby.");
+				Shift.notifications.Send("Murder Player", "You can only murder players outside of meetings, unless you are the host of the lobby.");
 				return;
 			}
 
-			Hydra.notifications.Send("Murder Player", $"Attempted to kill {target.Data.PlayerName}.", 5);
+			Shift.notifications.Send("Murder Player", $"Attempted to kill {target.Data.PlayerName}.", 5);
 			PlayerControl.LocalPlayer.CmdCheckMurder(target);
 		}
 
@@ -459,13 +459,13 @@ namespace HydraMenu.ui.sections
 		{
 			if(Utilities.IsAnticheatPresent() && !AmongUsClient.Instance.AmHost)
 			{
-				Hydra.notifications.Send("Force Votes", "You must be the host of the lobby in order to use this feature.");
+				Shift.notifications.Send("Force Votes", "You must be the host of the lobby in order to use this feature.");
 				return;
 			}
 
 			if(MeetingHud.Instance == null)
 			{
-				Hydra.notifications.Send("Force Votes", "This option can only be used when there is an active meeting.");
+				Shift.notifications.Send("Force Votes", "This option can only be used when there is an active meeting.");
 				return;
 			}
 
@@ -490,7 +490,7 @@ namespace HydraMenu.ui.sections
 		{
 			if(Utilities.IsAnticheatPresent() && !AmongUsClient.Instance.AmHost)
 			{
-				Hydra.notifications.Send("Eject Player", "You must be the host of the lobby in order to use this feature.");
+				Shift.notifications.Send("Eject Player", "You must be the host of the lobby in order to use this feature.");
 				return;
 			}
 
@@ -512,18 +512,18 @@ namespace HydraMenu.ui.sections
 
 		private void AttemptFrameForKillingAll(PlayerControl target)
 		{
-			Hydra.Log.LogInfo($"Attempting to frame {target.Data.PlayerName} for killing all players...");
+			Shift.Log.LogInfo($"Attempting to frame {target.Data.PlayerName} for killing all players...");
 
 			bool hasAnticheat = Utilities.IsAnticheatPresent();
 			if(hasAnticheat && !AmongUsClient.Instance.AmHost)
 			{
-				Hydra.notifications.Send("Framer", "You must be the host of the lobby in order to use this option.");
+				Shift.notifications.Send("Framer", "You must be the host of the lobby in order to use this option.");
 				return;
 			}
 
 			if(hasAnticheat && AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
 			{
-				Hydra.notifications.Send("Framer", "The game must have started for this option for this option to work.");
+				Shift.notifications.Send("Framer", "The game must have started for this option for this option to work.");
 				return;
 			}
 
@@ -551,7 +551,7 @@ namespace HydraMenu.ui.sections
 			}
 
 			batch.FinishBatch();
-			Hydra.notifications.Send("Framer", $"Framed {target.Data.PlayerName} for killing all players!");
+			Shift.notifications.Send("Framer", $"Framed {target.Data.PlayerName} for killing all players!");
 		}
 	}
 }

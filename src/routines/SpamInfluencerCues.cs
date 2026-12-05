@@ -1,7 +1,7 @@
-﻿using HydraMenu.network;
+﻿using ShiftSentinel.network;
 using UnityEngine;
 
-namespace HydraMenu.routines
+namespace ShiftSentinel.routines
 {
 	internal class SpamInfluencerCues : Routine
 	{
@@ -48,7 +48,7 @@ namespace HydraMenu.routines
 		{
 			if(PlayerControl.LocalPlayer == null || ShipStatus.Instance == null)
 			{
-				Hydra.notifications.Send("Spam Influencer Cues", "Spam Influencer Cues can only be used once the game has started.", 10);
+				Shift.notifications.Send("Spam Influencer Cues", "Spam Influencer Cues can only be used once the game has started.", 10);
 				Enabled = false;
 				return;
 			}

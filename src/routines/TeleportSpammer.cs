@@ -1,8 +1,8 @@
-﻿using HydraMenu.features;
+﻿using ShiftSentinel.features;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace HydraMenu.routines
+namespace ShiftSentinel.routines
 {
 	public class TeleportSpammer : Routine, IMultiPlayerSpecificToggle, IGlobalPlayerToggle
 	{
@@ -72,7 +72,7 @@ namespace HydraMenu.routines
 		{
 			if(PlayerControl.LocalPlayer == null || ShipStatus.Instance == null)
 			{
-				Hydra.notifications.Send("Teleport Spammer", "Teleport Spammer can only be used once the game has started.", 10);
+				Shift.notifications.Send("Teleport Spammer", "Teleport Spammer can only be used once the game has started.", 10);
 				Enabled = false;
 				return;
 			}

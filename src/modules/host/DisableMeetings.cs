@@ -1,6 +1,6 @@
 ﻿using HarmonyLib;
 
-namespace HydraMenu.modules.host
+namespace ShiftSentinel.modules.host
 {
 	internal class DisableMeetings : Module
 	{

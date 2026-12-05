@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace HydraMenu.network
+namespace ShiftSentinel.network
 {
 	public enum OwnerIds
 	{

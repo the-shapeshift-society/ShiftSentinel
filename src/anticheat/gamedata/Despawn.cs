@@ -1,9 +1,9 @@
 ﻿using AmongUs.InnerNet.GameDataMessages;
 using Hazel;
-using HydraMenu.network;
+using ShiftSentinel.network;
 using InnerNet;
 
-namespace HydraMenu.anticheat.gamedata
+namespace ShiftSentinel.anticheat.gamedata
 {
 	internal class Despawn : GameDataCheck
 	{

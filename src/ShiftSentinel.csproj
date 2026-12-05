@@ -2,8 +2,8 @@
 
   <PropertyGroup>
     <TargetFramework>net6.0</TargetFramework>
-    <AssemblyName>HydraMenu</AssemblyName>
-    <Product>Hydra</Product>
+    <AssemblyName>ShiftSentinel</AssemblyName>
+    <Product>ShiftSentinel</Product>
     <Version>2.3.0</Version>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <LangVersion>latest</LangVersion>
@@ -12,7 +12,7 @@
       https://nuget.bepinex.dev/v3/index.json;
       https://nuget.samboy.dev/v3/index.json
     </RestoreAdditionalProjectSources>
-    <RootNamespace>HydraMenu</RootNamespace>
+    <RootNamespace>ShiftSentinel</RootNamespace>
     <EnforceCodeStyleInBuild>True</EnforceCodeStyleInBuild>
   </PropertyGroup>
 

@@ -1,7 +1,7 @@
 ﻿using Hazel;
 using System;
 
-namespace HydraMenu.anticheat.rpc
+namespace ShiftSentinel.anticheat.rpc
 {
 	internal class EnterVent : RpcCheck
 	{

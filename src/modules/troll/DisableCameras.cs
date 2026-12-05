@@ -1,7 +1,7 @@
 ﻿using Hazel;
-using HydraMenu.network;
+using ShiftSentinel.network;
 
-namespace HydraMenu.modules.troll
+namespace ShiftSentinel.modules.troll
 {
 	internal class DisableCameras : Module
 	{
@@ -14,7 +14,7 @@ namespace HydraMenu.modules.troll
 			// If we update Comms for the host, then everybody will be affected by Comms
 			if(player.OwnerId == AmongUsClient.Instance.HostId || player == PlayerControl.LocalPlayer) return;
 
-			Hydra.Log.LogMessage($"{player.Data.PlayerName} started to watch cameras, sending Comms system update");
+			Shift.Log.LogMessage($"{player.Data.PlayerName} started to watch cameras, sending Comms system update");
 
 			EnableCommsFor(player);
 		}
@@ -27,11 +27,11 @@ namespace HydraMenu.modules.troll
 			// Prevent an exploit where if the comms sabotage is active, someone could enter and leave the security cameras to remove the comms effect from themselves
 			if(Sabotage.IsSabotageActive(SystemTypes.Comms))
 			{
-				Hydra.Log.LogMessage($"{player.Data.name} updated security cameras, we do not need to do anything as the Comms sabotage is already active");
+				Shift.Log.LogMessage($"{player.Data.name} updated security cameras, we do not need to do anything as the Comms sabotage is already active");
 				return;
 			}
 
-			Hydra.Log.LogMessage($"{player.Data.PlayerName} stopped watching cameras, sending Comms system update");
+			Shift.Log.LogMessage($"{player.Data.PlayerName} stopped watching cameras, sending Comms system update");
 
 			DisableCommsFor(player);
 		}
@@ -41,7 +41,7 @@ namespace HydraMenu.modules.troll
 		// and the player will be able to watch security cameras
 		private void OnCommsRepair()
 		{
-			Hydra.Log.LogMessage($"Comms sabotage was fixed, re-applying comms effect to all players watching security cameras");
+			Shift.Log.LogMessage($"Comms sabotage was fixed, re-applying comms effect to all players watching security cameras");
 
 			// If we are the host, then make sure to flush any queued net objects
 			// It may take up to 100ms for SendAllStreamedObjects to be called by the game, so if we are re-applying the comms effect now
@@ -120,7 +120,7 @@ namespace HydraMenu.modules.troll
 
 			if(Utilities.GetCurrentMap() == MapNames.Fungle)
 			{
-				Hydra.notifications.Send("Disable Security Cameras", "This feature does not work on The Fungle.", 10);
+				Shift.notifications.Send("Disable Security Cameras", "This feature does not work on The Fungle.", 10);
 			}
 
 			EventCoordinator.OnPlayerEnterCameras += OnPlayerEnterCameras;

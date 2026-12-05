@@ -1,7 +1,7 @@
 ﻿using AmongUs.Data.Player;
 using HarmonyLib;
 
-namespace HydraMenu.modules.protections
+namespace ShiftSentinel.modules.protections
 {
 	internal class BypassDisconnectPenalty : Module
 	{

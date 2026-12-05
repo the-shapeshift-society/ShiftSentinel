@@ -2,18 +2,18 @@
 using BepInEx.Logging;
 using BepInEx.Unity.IL2CPP;
 using HarmonyLib;
-using HydraMenu.assets;
-using HydraMenu.modules;
-using HydraMenu.routines;
-using HydraMenu.ui;
+using ShiftSentinel.assets;
+using ShiftSentinel.modules;
+using ShiftSentinel.routines;
+using ShiftSentinel.ui;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace HydraMenu;
+namespace ShiftSentinel;
 
-[BepInPlugin("com.mrd.hydramenu", "Hydra", "2.3.0.0")]
+[BepInPlugin("com.the-shapeshift-society.shiftsentinel", "ShiftSentinel", "2.3.0.0")]
 [BepInProcess("Among Us.exe")]
-internal class Hydra : BasePlugin
+internal class Shift : BasePlugin
 {
 	internal static new ManualLogSource Log;
 	private static readonly Harmony harmony = new Harmony(MyPluginInfo.PLUGIN_GUID);
@@ -39,7 +39,7 @@ internal class Hydra : BasePlugin
 		}
 		catch
 		{
-			notifications.Send("Fatal Error", "Harmony patches failed to load, you are likely using an unsupported version. Check https://github.com/MrDiamond64/Hydra for more information.", 9999);
+			notifications.Send("Fatal Error", "Harmony patches failed to load, you are likely using an unsupported version. Check https://github.com/the-shapeshift-society/ShiftSentinel for more information.", 9999);
 			throw;
 		}
 

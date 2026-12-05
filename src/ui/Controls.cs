@@ -1,12 +1,12 @@
 ﻿using AmongUs.GameOptions;
-using HydraMenu.assets;
-using HydraMenu.features;
+using ShiftSentinel.assets;
+using ShiftSentinel.features;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-namespace HydraMenu.ui
+namespace ShiftSentinel.ui
 {
 	internal class Controls
 	{

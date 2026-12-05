@@ -1,8 +1,8 @@
 ﻿using AmongUs.InnerNet.GameDataMessages;
 using Hazel;
-using HydraMenu.features;
+using ShiftSentinel.features;
 
-namespace HydraMenu.anticheat
+namespace ShiftSentinel.anticheat
 {
 	internal abstract class GameDataCheck : IFeature
 	{

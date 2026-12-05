@@ -1,15 +1,15 @@
 ﻿using AmongUs.Data;
 using BepInEx.Unity.IL2CPP.Utils.Collections;
 using Hazel;
-using HydraMenu.assets;
-using HydraMenu.modules;
-using HydraMenu.network;
+using ShiftSentinel.assets;
+using ShiftSentinel.modules;
+using ShiftSentinel.network;
 using InnerNet;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace HydraMenu.ui.sections
+namespace ShiftSentinel.ui.sections
 {
 	internal class SelfSection : Section
 	{
@@ -67,13 +67,13 @@ namespace HydraMenu.ui.sections
 				{
 					Utilities.RandomizePlayer(true);
 
-					Hydra.notifications.Send("Player Randomizer", "Your avatar has been randomized for this game.", 5);
+					Shift.notifications.Send("Player Randomizer", "Your avatar has been randomized for this game.", 5);
 				}
 				else
 				{
 					Utilities.RandomizePlayer();
 
-					Hydra.notifications.Send("Player Randomizer", "Your name and avatar has been randomized.", 5);
+					Shift.notifications.Send("Player Randomizer", "Your name and avatar has been randomized.", 5);
 				}
 			}
 
@@ -96,22 +96,22 @@ namespace HydraMenu.ui.sections
 		{
 			if(PlayerControl.LocalPlayer == null)
 			{
-				Hydra.notifications.Send("Task Finisher", "This option can only be used inside of a game.");
+				Shift.notifications.Send("Task Finisher", "This option can only be used inside of a game.");
 				yield break;
 			}
 
 			Il2CppSystem.Collections.Generic.List<PlayerTask> allTasks = PlayerControl.LocalPlayer.myTasks;
 
-			Hydra.Log.LogInfo("Completing all tasks...");
+			Shift.Log.LogInfo("Completing all tasks...");
 			foreach(PlayerTask task in allTasks)
 			{
 				if(task.IsComplete)
 				{
-					Hydra.Log.LogInfo($"Task {task.Id} has already been completed, skipping");
+					Shift.Log.LogInfo($"Task {task.Id} has already been completed, skipping");
 					continue;
 				}
 
-				Hydra.Log.LogInfo($"Sent CompleteTask RPC for task {task.Id}");
+				Shift.Log.LogInfo($"Sent CompleteTask RPC for task {task.Id}");
 				PlayerControl.LocalPlayer.RpcCompleteTask(task.Id);
 
 				// If we want to complete more than six tasks then a delay needs to be implemented
@@ -119,28 +119,28 @@ namespace HydraMenu.ui.sections
 				yield return Effects.Wait(0.05f);
 			}
 
-			Hydra.notifications.Send("Task Finisher", "All your tasks have been finished.", 5);
+			Shift.notifications.Send("Task Finisher", "All your tasks have been finished.", 5);
 		}
 
 		private void SetScanner(bool scanning)
 		{
 			if(PlayerControl.LocalPlayer == null)
 			{
-				Hydra.notifications.Send("Set Scanner", "This option can only be used inside of a game.");
+				Shift.notifications.Send("Set Scanner", "This option can only be used inside of a game.");
 				return;
 			}
 
 			bool hasAnticheat = Utilities.IsAnticheatPresent();
 			if(hasAnticheat && AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
 			{
-				Hydra.notifications.Send("Set Scanner", "The game must has started in order for this feature to work.");
+				Shift.notifications.Send("Set Scanner", "The game must has started in order for this feature to work.");
 				return;
 			}
 
 			bool isDead = PlayerControl.LocalPlayer.Data.IsDead;
 			if(hasAnticheat && isDead)
 			{
-				Hydra.notifications.Send("Set Scanner", "You cannot start the medbay animation while dead.");
+				Shift.notifications.Send("Set Scanner", "You cannot start the medbay animation while dead.");
 			}
 
 			BatchedMessage batch = new BatchedMessage();
@@ -169,19 +169,19 @@ namespace HydraMenu.ui.sections
 		{
 			if(PlayerControl.LocalPlayer == null)
 			{
-				Hydra.notifications.Send("Play Animation", "This option can only be used inside of a game.");
+				Shift.notifications.Send("Play Animation", "This option can only be used inside of a game.");
 				return;
 			}
 
 			if(ShipStatus.Instance == null)
 			{
-				Hydra.notifications.Send("Play Animation", "There must be an instance of ShipStatus for this feature to work.");
+				Shift.notifications.Send("Play Animation", "There must be an instance of ShipStatus for this feature to work.");
 				return;
 			}
 
 			if(Utilities.IsAnticheatPresent() && AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
 			{
-				Hydra.notifications.Send("Play Animation", "The game must has started in order for this feature to work.");
+				Shift.notifications.Send("Play Animation", "The game must has started in order for this feature to work.");
 				return;
 			}
 

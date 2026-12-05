@@ -1,10 +1,10 @@
-﻿using HydraMenu.features;
-using HydraMenu.modules;
-using HydraMenu.network;
+﻿using ShiftSentinel.features;
+using ShiftSentinel.modules;
+using ShiftSentinel.network;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace HydraMenu.routines
+namespace ShiftSentinel.routines
 {
 	internal class VoteSpammer : Routine, IMultiPlayerSpecificToggle, IGlobalPlayerToggle
 	{
@@ -78,7 +78,7 @@ namespace HydraMenu.routines
 
 		private void OnMeetingEnd()
 		{
-			Hydra.notifications.Send("Vote Spammer", "Vote Spammer was disabled as the current meeting has ended.");
+			Shift.notifications.Send("Vote Spammer", "Vote Spammer was disabled as the current meeting has ended.");
 			Enabled = false;
 		}
 
@@ -86,14 +86,14 @@ namespace HydraMenu.routines
 		{
 			if(MeetingHud.Instance == null)
 			{
-				Hydra.notifications.Send("Vote Spammer", "There must be an active meeting for this feature to work.");
+				Shift.notifications.Send("Vote Spammer", "There must be an active meeting for this feature to work.");
 				Enabled = false;
 				return;
 			}
 
 			if(Utilities.IsAnticheatPresent() && !AmongUsClient.Instance.AmHost)
 			{
-				Hydra.notifications.Send("Vote Spammer", "Vote Spammer can only be used if you are the host of the lobby.");
+				Shift.notifications.Send("Vote Spammer", "Vote Spammer can only be used if you are the host of the lobby.");
 				Enabled = false;
 				return;
 			}

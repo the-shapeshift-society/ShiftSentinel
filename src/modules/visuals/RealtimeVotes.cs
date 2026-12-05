@@ -1,9 +1,9 @@
-﻿using HydraMenu.network;
+﻿using ShiftSentinel.network;
 using InnerNet;
 using System.Linq;
 using UnityEngine;
 
-namespace HydraMenu.modules.visuals
+namespace ShiftSentinel.modules.visuals
 {
 	internal class RealtimeVotes : Module
 	{

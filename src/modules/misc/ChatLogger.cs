@@ -1,4 +1,4 @@
-﻿namespace HydraMenu.modules.misc
+﻿namespace ShiftSentinel.modules.misc
 {
 	internal class ChatLogger : Module
 	{
@@ -11,7 +11,7 @@
 		{
 			if(sender.Data == null) return;
 
-			Hydra.Log.LogMessage($"[ChatLogger] {sender.Data.PlayerName}: {text}");
+			Shift.Log.LogMessage($"[ChatLogger] {sender.Data.PlayerName}: {text}");
 		}
 
 		protected override void OnEnable()

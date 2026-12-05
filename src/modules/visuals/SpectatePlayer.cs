@@ -1,8 +1,8 @@
-﻿using HydraMenu.features;
+﻿using ShiftSentinel.features;
 using InnerNet;
 using UnityEngine;
 
-namespace HydraMenu.modules.visuals
+namespace ShiftSentinel.modules.visuals
 {
 	internal class SpectatePlayer : Module, IPlayerSpecificToggle
 	{
@@ -31,7 +31,7 @@ namespace HydraMenu.modules.visuals
 		{
 			if(client.Character != target) return;
 
-			Hydra.notifications.Send("Spectate Player", "Spectate Player was disabled as the player you were spectating left the game.");
+			Shift.notifications.Send("Spectate Player", "Spectate Player was disabled as the player you were spectating left the game.");
 			Enabled = false;
 		}
 

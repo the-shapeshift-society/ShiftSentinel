@@ -1,11 +1,11 @@
 ﻿using AmongUs.InnerNet.GameDataMessages;
 using HarmonyLib;
 using Hazel;
-using HydraMenu.anticheat;
-using HydraMenu.modules;
+using ShiftSentinel.anticheat;
+using ShiftSentinel.modules;
 using InnerNet;
 
-namespace HydraMenu.network
+namespace ShiftSentinel.network
 {
 	internal class DataHandler
 	{

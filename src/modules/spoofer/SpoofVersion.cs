@@ -1,6 +1,6 @@
 ﻿using HarmonyLib;
 
-namespace HydraMenu.modules.spoofer
+namespace ShiftSentinel.modules.spoofer
 {
 	internal class SpoofVersion : Module
 	{

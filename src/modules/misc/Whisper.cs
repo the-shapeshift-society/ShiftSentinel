@@ -1,10 +1,10 @@
 ﻿using HarmonyLib;
-using HydraMenu.features;
-using HydraMenu.network;
+using ShiftSentinel.features;
+using ShiftSentinel.network;
 using InnerNet;
 using UnityEngine;
 
-namespace HydraMenu.modules.misc
+namespace ShiftSentinel.modules.misc
 {
 	internal class Whisper : Module, IPlayerSpecificToggle
 	{
@@ -81,19 +81,19 @@ namespace HydraMenu.modules.misc
 		{
 			if(client.Character != target) return;
 
-			Hydra.notifications.Send("Whisper", "Whisper was disabled as the player you were whispering to left the game.");
+			Shift.notifications.Send("Whisper", "Whisper was disabled as the player you were whispering to left the game.");
 			Enabled = false;
 		}
 
 		private void OnGameEnd(EndGameResult result)
 		{
-			Hydra.notifications.Send("Whisper", "Whisper was disabled as the game has ended.", 10);
+			Shift.notifications.Send("Whisper", "Whisper was disabled as the game has ended.", 10);
 			Enabled = false;
 		}
 
 		private void OnDisconnect()
 		{
-			Hydra.notifications.Send("Whisper", "Whisper was disabled as you left the game.");
+			Shift.notifications.Send("Whisper", "Whisper was disabled as you left the game.");
 			Enabled = false;
 		}
 

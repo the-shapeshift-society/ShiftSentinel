@@ -1,8 +1,8 @@
 ﻿using HarmonyLib;
 using Hazel;
-using HydraMenu.network;
+using ShiftSentinel.network;
 
-namespace HydraMenu.modules.host
+namespace ShiftSentinel.modules.host
 {
 	internal class ExtendLobbyTimer : Module
 	{
@@ -46,7 +46,7 @@ namespace HydraMenu.modules.host
 					extensionTime = reader.ReadPackedInt32();
 				}
 
-				Hydra.Log.LogMessage($"Time remaining: {timeRemaining}, Extension Available: {extensionAvailable}, Host ID: {hostId}, Extension ID: {extensionId}, Extension Time: {extensionTime}");
+				Shift.Log.LogMessage($"Time remaining: {timeRemaining}, Extension Available: {extensionAvailable}, Host ID: {hostId}, Extension ID: {extensionId}, Extension Time: {extensionTime}");
 				if(!extensionAvailable) return true;
 
 				BatchedMessage batch = new BatchedMessage();

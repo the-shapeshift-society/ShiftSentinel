@@ -1,9 +1,9 @@
-﻿using HydraMenu.assets;
-using HydraMenu.modules;
+﻿using ShiftSentinel.assets;
+using ShiftSentinel.modules;
 using System;
 using UnityEngine;
 
-namespace HydraMenu.ui.sections
+namespace ShiftSentinel.ui.sections
 {
 	internal class SpooferSection : Section
 	{
@@ -54,7 +54,7 @@ namespace HydraMenu.ui.sections
 			if(GUILayout.Button("Send Level Update"))
 			{
 				PlayerControl.LocalPlayer.RpcSetLevel(ModuleManager.spoofLevel.SpoofedLevel - 1);
-				Hydra.notifications.Send("Level Updater", $"Your level has been changed to {ModuleManager.spoofLevel.SpoofedLevel}", 5);
+				Shift.notifications.Send("Level Updater", $"Your level has been changed to {ModuleManager.spoofLevel.SpoofedLevel}", 5);
 			}
 
 			GUILayout.Space(5);

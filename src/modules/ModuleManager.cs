@@ -1,17 +1,17 @@
-﻿using HydraMenu.modules.host;
-using HydraMenu.modules.misc;
-using HydraMenu.modules.protections;
-using HydraMenu.modules.roles;
-using HydraMenu.modules.self;
-using HydraMenu.modules.spoofer;
-using HydraMenu.modules.troll;
-using HydraMenu.modules.visuals;
+﻿using ShiftSentinel.modules.host;
+using ShiftSentinel.modules.misc;
+using ShiftSentinel.modules.protections;
+using ShiftSentinel.modules.roles;
+using ShiftSentinel.modules.self;
+using ShiftSentinel.modules.spoofer;
+using ShiftSentinel.modules.troll;
+using ShiftSentinel.modules.visuals;
 using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using UnityEngine;
 
-namespace HydraMenu.modules
+namespace ShiftSentinel.modules
 {
 	internal class ModuleManager : MonoBehaviour
 	{
@@ -188,7 +188,7 @@ namespace HydraMenu.modules
 				int moduleIndex = Array.FindIndex(moduleList, r => r.name == moduleName);
 				if(moduleIndex == -1)
 				{
-					Hydra.Log.LogWarning($"Config has entry for module {moduleName} when there is no such module");
+					Shift.Log.LogWarning($"Config has entry for module {moduleName} when there is no such module");
 					continue;
 				}
 

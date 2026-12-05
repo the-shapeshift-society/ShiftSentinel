@@ -1,10 +1,10 @@
-﻿using HydraMenu.features;
-using HydraMenu.modules;
-using HydraMenu.network;
+﻿using ShiftSentinel.features;
+using ShiftSentinel.modules;
+using ShiftSentinel.network;
 using InnerNet;
 using UnityEngine;
 
-namespace HydraMenu.routines
+namespace ShiftSentinel.routines
 {
 
 	public class PetPlayerRoutine : Routine, IPlayerSpecificToggle
@@ -68,7 +68,7 @@ namespace HydraMenu.routines
 		{
 			if(client.Character != target) return;
 
-			Hydra.notifications.Send("Pet Player", "Pet Player was disabled as the player you were petting left the game.");
+			Shift.notifications.Send("Pet Player", "Pet Player was disabled as the player you were petting left the game.");
 			Enabled = false;
 		}
 

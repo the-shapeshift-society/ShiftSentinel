@@ -1,13 +1,13 @@
 ﻿using BepInEx.Unity.IL2CPP.Utils.Collections;
-using HydraMenu.assets;
-using HydraMenu.modules;
-using HydraMenu.network;
+using ShiftSentinel.assets;
+using ShiftSentinel.modules;
+using ShiftSentinel.network;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace HydraMenu.ui.sections
+namespace ShiftSentinel.ui.sections
 {
 	internal class TrollSection : Section
 	{
@@ -28,17 +28,17 @@ namespace HydraMenu.ui.sections
 			Controls.FeatureToggle(ModuleManager.blackout, "Blackout");
 			Controls.FeatureToggle(ModuleManager.crashLobby, "Queue Lobby Crash");
 			Controls.PlayerSpecificToggle("Auto Report Bodies", ModuleManager.autoReportBodies, PlayerControl.LocalPlayer);
-			Controls.FeatureToggle(Hydra.routines.autoTriggerSpores, "Auto Trigger Spores");
+			Controls.FeatureToggle(Shift.routines.autoTriggerSpores, "Auto Trigger Spores");
 			Controls.FeatureToggle(ModuleManager.disableCameras, "Disable Security Cameras");
 			Controls.FeatureToggle(ModuleManager.disableCloseDoors, "Disable Close Doors");
 			Controls.FeatureToggle(ModuleManager.disableSabotages, "Disable Sabotages");
 			Controls.FeatureToggle(ModuleManager.disableVents, "Disable Vents");
-			Controls.FeatureToggle(Hydra.routines.glitterBomb, "Glitterbomb");
+			Controls.FeatureToggle(Shift.routines.glitterBomb, "Glitterbomb");
 
 			if(!hasAnticheat)
 			{
-				Controls.FeatureToggle(Hydra.routines.spamInfluencerCues, "Spam Influencer Cues");
-				Controls.GlobalPlayerSpecificToggle("Zipline Spammer", Hydra.routines.ziplineSpammer);
+				Controls.FeatureToggle(Shift.routines.spamInfluencerCues, "Spam Influencer Cues");
+				Controls.GlobalPlayerSpecificToggle("Zipline Spammer", Shift.routines.ziplineSpammer);
 
 				GUILayout.BeginHorizontal();
 				if(GUILayout.Button("Randomize Start Timer"))
@@ -96,7 +96,7 @@ namespace HydraMenu.ui.sections
 
 			GUILayout.Space(5);
 			GUILayout.Label("Vent Teleport:");
-			Controls.GlobalPlayerSpecificToggle("Teleport Flooder", Hydra.routines.teleportSpammer);
+			Controls.GlobalPlayerSpecificToggle("Teleport Flooder", Shift.routines.teleportSpammer);
 
 			GUILayout.Label($"Teleport everyone to vent: {vents.GetValueOrDefault(selectedVent, "N/A")}");
 			selectedVent = Controls.HorizontalVentSlider(vents, selectedVent);
@@ -124,10 +124,10 @@ namespace HydraMenu.ui.sections
 			GUILayout.Space(5);
 			// Automatically close and open all doors at a set interval
 			GUILayout.Label("Door Troller:");
-			Controls.FeatureToggle(Hydra.routines.doorTroller, "Enabled");
+			Controls.FeatureToggle(Shift.routines.doorTroller, "Enabled");
 
-			GUILayout.Label($"Lock and Unlock Delay: {Hydra.routines.doorTroller.LockAndUnlockDelay:F2}s");
-			Hydra.routines.doorTroller.LockAndUnlockDelay = GUILayout.HorizontalSlider(Hydra.routines.doorTroller.LockAndUnlockDelay, 0.1f, 2.0f);
+			GUILayout.Label($"Lock and Unlock Delay: {Shift.routines.doorTroller.LockAndUnlockDelay:F2}s");
+			Shift.routines.doorTroller.LockAndUnlockDelay = GUILayout.HorizontalSlider(Shift.routines.doorTroller.LockAndUnlockDelay, 0.1f, 2.0f);
 
 			GUILayout.Space(5);
 			GUILayout.Label("Auto Expose Impostors:");
@@ -144,7 +144,7 @@ namespace HydraMenu.ui.sections
 
 			// Ensure that the host is the last player to be kicked, as if the host gets kicked too early then some votekicks may not go through
 			PlayerControl[] allPlayers = PlayerControl.AllPlayerControls.ToArray();
-			allPlayers.Reverse();
+			Array.Reverse(allPlayers);
 
 			foreach(PlayerControl player in allPlayers)
 			{
@@ -164,7 +164,7 @@ namespace HydraMenu.ui.sections
 		{
 			if(Utilities.GetCurrentMap() != MapNames.Fungle)
 			{
-				Hydra.notifications.Send("Trigger Spores", "This option only works on the Fungle map.");
+				Shift.notifications.Send("Trigger Spores", "This option only works on the Fungle map.");
 				return;
 			}
 
@@ -179,7 +179,7 @@ namespace HydraMenu.ui.sections
 
 			batch.FinishBatch();
 
-			Hydra.notifications.Send("Trigger Spores", "All spores have been triggered.", 5);
+			Shift.notifications.Send("Trigger Spores", "All spores have been triggered.", 5);
 		}
 
 		// In Hide and Seek, completing a task will reduce the HnS hide timer depending on the length of the task (short, common, or long)
@@ -189,7 +189,7 @@ namespace HydraMenu.ui.sections
 		{
 			if(!GameManager.Instance.IsHideAndSeek())
 			{
-				Hydra.notifications.Send("Deplete HnS Timer", "This feature can only be used in Hide and Seek.");
+				Shift.notifications.Send("Deplete HnS Timer", "This feature can only be used in Hide and Seek.");
 				yield break;
 			}
 
@@ -204,7 +204,7 @@ namespace HydraMenu.ui.sections
 
 			if(gameFlow.IsFinalCountdown)
 			{
-				Hydra.notifications.Send("Deplete HnS Timer", "This feature cannot be used during the final hide time.");
+				Shift.notifications.Send("Deplete HnS Timer", "This feature cannot be used during the final hide time.");
 				yield break;
 			}
 
@@ -214,7 +214,7 @@ namespace HydraMenu.ui.sections
 				NormalPlayerTask normalTask = task.TryCast<NormalPlayerTask>();
 				if(normalTask == null) continue;
 
-				Hydra.Log.LogMessage($"Found applicable task {normalTask.TaskType}, task length of {normalTask.Length}");
+				Shift.Log.LogMessage($"Found applicable task {normalTask.TaskType}, task length of {normalTask.Length}");
 				applicableTask = normalTask;
 
 				if(normalTask.Length == NormalPlayerTask.TaskLength.Long) break;
@@ -222,7 +222,7 @@ namespace HydraMenu.ui.sections
 
 			if(applicableTask == null)
 			{
-				Hydra.notifications.Send("Deplete HnS Timer", "This feature requires you to have at least one task.");
+				Shift.notifications.Send("Deplete HnS Timer", "This feature requires you to have at least one task.");
 				yield break;
 			}
 
@@ -246,7 +246,7 @@ namespace HydraMenu.ui.sections
 
 			int requiredCompletions = (int)Math.Ceiling(gameFlow.currentHideTime / completeDeduction);
 
-			Hydra.Log.LogInfo($"Current escape time is {gameFlow.currentHideTime} and each task completion reduces the timer by {completeDeduction}s. We need to send the CompleteTask RPC {requiredCompletions} times to deplete the HnS timer.");
+			Shift.Log.LogInfo($"Current escape time is {gameFlow.currentHideTime} and each task completion reduces the timer by {completeDeduction}s. We need to send the CompleteTask RPC {requiredCompletions} times to deplete the HnS timer.");
 
 			BatchedMessage batch = new BatchedMessage();
 

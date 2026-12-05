@@ -1,7 +1,7 @@
 ﻿using HarmonyLib;
-using HydraMenu.network;
+using ShiftSentinel.network;
 
-namespace HydraMenu.modules.roles
+namespace ShiftSentinel.modules.roles
 {
 	internal class NoKillChecks : Module
 	{
