@@ -7,7 +7,7 @@ namespace ShiftSentinel.ui
 	public class MainUI : MonoBehaviour
 	{
 		// Current window
-		public KeyCode menuKey = KeyCode.Insert;
+		public KeyCode menuKey = KeyCode.Home;
 		public bool visible = false;
 		public static float scale = 1.0f;
 
@@ -66,7 +66,7 @@ namespace ShiftSentinel.ui
 			Event currentEvent = Event.current;
 			if(currentEvent == null) return;
 
-			// Input::GetKeyDown(KeyCodes.Insert) returns true if you press the dedicated Insert key, but not the numpad Insert key
+			// Input::GetKeyDown(KeyCodes.Home) returns true if you press the dedicated Home key, but not the numpad Home key
 			// so we have to rely on Event.current here
 			if(currentEvent.type == EventType.KeyDown && currentEvent.keyCode == menuKey)
 			{
