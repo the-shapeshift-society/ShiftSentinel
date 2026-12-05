@@ -187,6 +187,8 @@ namespace ShiftSentinel.ui.sections
 				IGameOptions gameOptions = GameOptions.CreateCloneOptions(GameManager.Instance.LogicOptions.currentGameOptions);
 				GameOptions.SendGameOptionsToClient(gameOptions, target.OwnerId);
 			}
+
+			GUILayout.EndHorizontal();
 		}
 	}
 }

@@ -15,7 +15,6 @@ namespace ShiftSentinel.ui.sections
 			Controls.FeatureToggle(ModuleManager.bypassDisconnectPenalty, "Bypass disconnection penalties");
 			Controls.FeatureToggle(ModuleManager.blockServerTeleports, "Block position updates from server");
 			Controls.FeatureToggle(ModuleManager.blockUnauthorizedUpdates, "Block unauthorized system updates");
-			Controls.FeatureToggle(ModuleManager.bypassShapeshiftRatelimits, "Bypass ratelimits for Shapeshift RPC");
 
 			Controls.FeatureToggle(ModuleManager.antiCrash, "Protect against ReportDeadBody lobby crash exploit");
 

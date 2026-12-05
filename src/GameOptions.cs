@@ -29,10 +29,6 @@ namespace ShiftSentinel
 				return;
 			}
 
-			// Very hacky way of doing this, but ensure we still have the Shapeshift ratelimit bypass present
-			// If we attempt to modify our game options then this will have the unintended behavior of affecting our lobby settings
-			if(ModuleManager.bypassShapeshiftRatelimits.Enabled) options.SetFloat(FloatOptionNames.ShapeshifterCooldown, 0.0f);
-
 			MessageWriter writer = MessageWriter.Get(SendOption.None);
 			writer.StartMessage((byte)FindLogicOptionsIndex());
 			writer.WriteBytesAndSize(GameManager.Instance.LogicOptions.gameOptionsFactory.ToBytes(options, AprilFoolsMode.IsAprilFoolsModeToggledOn));
