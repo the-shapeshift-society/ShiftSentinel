@@ -1,10 +1,6 @@
 ﻿using ShiftSentinel.modules.host;
 using ShiftSentinel.modules.misc;
 using ShiftSentinel.modules.protections;
-using ShiftSentinel.modules.roles;
-using ShiftSentinel.modules.self;
-using ShiftSentinel.modules.spoofer;
-using ShiftSentinel.modules.troll;
 using ShiftSentinel.modules.visuals;
 using System;
 using System.Collections.Generic;
@@ -16,7 +12,6 @@ namespace ShiftSentinel.modules
 	internal class ModuleManager : MonoBehaviour
 	{
 		// Host
-		public static AssignRoles assignRoles = new AssignRoles();
 		public static BanMidGame banMidGame = new BanMidGame();
 		public static BlockLowLevels blockLowLevels = new BlockLowLevels();
 		public static DisableGameEnd disableGameEnd = new DisableGameEnd();
@@ -26,8 +21,6 @@ namespace ShiftSentinel.modules
 		public static DisableZipline disableZipline = new DisableZipline();
 		public static ExtendLobbyTimer extendLobbyTimer = new ExtendLobbyTimer();
 		public static FlipSkeld flipSkeld = new FlipSkeld();
-		public static TempBanAll tempBanAll = new TempBanAll();
-		public static VoteImmune voteImmune = new VoteImmune();
 
 		// Misc
 		public static AutoRejoinGame autoRejoinGame = new AutoRejoinGame();
@@ -42,53 +35,12 @@ namespace ShiftSentinel.modules
 		public static BlockServerTeleports blockServerTeleports = new BlockServerTeleports();
 		public static BlockUnauthorizedUpdates blockUnauthorizedUpdates = new BlockUnauthorizedUpdates();
 		public static BypassDisconnectPenalty bypassDisconnectPenalty = new BypassDisconnectPenalty();
-		public static BypassShapeshiftRatelimits bypassShapeshiftRatelimits = new BypassShapeshiftRatelimits();
 		public static ForceDTLS forceDtls = new ForceDTLS();
-
-		// Roles
-		public static FakeShapeshiftBubble fakeShapeshiftBubble = new FakeShapeshiftBubble();
-		public static MoveInVents moveInVents = new MoveInVents();
-		public static NoKillChecks noKillChecks = new NoKillChecks();
-		public static NoPhantomAnimation noPhantomAnimation = new NoPhantomAnimation();
-		public static NoSabotageCooldown noSabotageCooldown = new NoSabotageCooldown();
-		public static NoShapeshiftAnimation noShapeshiftAnimation = new NoShapeshiftAnimation();
-		public static UnlockSabotageButton unlockSabotageButton = new UnlockSabotageButton();
-		public static VentAsCrewmate ventAsCrewmate = new VentAsCrewmate();
-
-		// Self
-		public static AlwaysShowTaskAnimations alwaysShowTaskAnimations = new AlwaysShowTaskAnimations();
-		public static Immortality immortality = new Immortality();
-		public static NoLadderCooldown noLadderCooldown = new NoLadderCooldown();
-		public static NoZiplineCooldown noZiplineCooldown = new NoZiplineCooldown();
-		public static SpeedModifier speedModifier = new SpeedModifier();
-		public static UnlimitedMeetings unlimitedMeetings = new UnlimitedMeetings();
-		public static UpdateStatsFreeplay updateStatsFreeplay = new UpdateStatsFreeplay();
-
-		// Spoofer
-		public static SpoofDevice spoofDevice = new SpoofDevice();
-		public static SpoofLevel spoofLevel = new SpoofLevel();
-		public static SpoofVersion spoofVersion = new SpoofVersion();
-
-		// Troll
-		public static AutoExposeImpostors autoExposeImpostors = new AutoExposeImpostors();
-		public static AutoReportBodies autoReportBodies = new AutoReportBodies();
-		public static Blackout blackout = new Blackout();
-		public static CrashLobby crashLobby = new CrashLobby();
-		public static DisableCameras disableCameras = new DisableCameras();
-		public static DisableCloseDoors disableCloseDoors = new DisableCloseDoors();
-		public static DisableSabotages disableSabotages = new DisableSabotages();
-		public static DisableVents disableVents = new DisableVents();
 
 		// Visual
 		public static AccurateDisconnectReason accurateDisconnectReason = new AccurateDisconnectReason();
 		public static AlwaysVisibleChat alwaysVisibleChat = new AlwaysVisibleChat();
-		public static Fullbright fullbright = new Fullbright();
 		public static NoSeekerAnimation noSeekerAnimation = new NoSeekerAnimation();
-		public static RealtimeVotes realtimeVotes = new RealtimeVotes();
-		public static ShowAnonymousVotes showAnonymousVotes = new ShowAnonymousVotes();
-		public static ShowGhostMessages showGhostMessages = new ShowGhostMessages();
-		public static ShowGhosts showGhosts = new ShowGhosts();
-		public static ShowProtections showProtections = new ShowProtections();
 		public static SkipShhhAnimation skipShhhAnimation = new SkipShhhAnimation();
 		public static SpectatePlayer spectatePlayer = new SpectatePlayer();
 
@@ -97,7 +49,6 @@ namespace ShiftSentinel.modules
 		public ModuleManager()
 		{
 			moduleList = [
-				assignRoles,
 				banMidGame,
 				blockLowLevels,
 				disableGameEnd,
@@ -107,8 +58,6 @@ namespace ShiftSentinel.modules
 				disableZipline,
 				extendLobbyTimer,
 				flipSkeld,
-				tempBanAll,
-				voteImmune,
 
 				autoRejoinGame,
 				chatLogger,
@@ -121,48 +70,11 @@ namespace ShiftSentinel.modules
 				blockServerTeleports,
 				blockUnauthorizedUpdates,
 				bypassDisconnectPenalty,
-				bypassShapeshiftRatelimits,
 				forceDtls,
-
-				fakeShapeshiftBubble,
-				moveInVents,
-				noKillChecks,
-				noPhantomAnimation,
-				noSabotageCooldown,
-				noShapeshiftAnimation,
-				unlockSabotageButton,
-				ventAsCrewmate,
-
-				alwaysShowTaskAnimations,
-				immortality,
-				noLadderCooldown,
-				noZiplineCooldown,
-				speedModifier,
-				unlimitedMeetings,
-				updateStatsFreeplay,
-
-				spoofDevice,
-				spoofLevel,
-				spoofVersion,
-
-				autoExposeImpostors,
-				autoReportBodies,
-				blackout,
-				crashLobby,
-				disableCameras,
-				disableCloseDoors,
-				disableSabotages,
-				disableVents,
 
 				accurateDisconnectReason,
 				alwaysVisibleChat,
-				fullbright,
 				noSeekerAnimation,
-				realtimeVotes,
-				showAnonymousVotes,
-				showGhostMessages,
-				showGhosts,
-				showProtections,
 				skipShhhAnimation,
 				spectatePlayer
 			];
@@ -202,9 +114,6 @@ namespace ShiftSentinel.modules
 		{
 			// If PlayerControl::Data isn't null, then we know the player has fully loaded into the game
 			if(PlayerControl.LocalPlayer == null || PlayerControl.LocalPlayer.Data == null) return;
-
-			if(unlockSabotageButton.SabotageAsCrewmate) HudManager.Instance.SabotageButton.gameObject.SetActive(true);
-			if(ventAsCrewmate.Enabled) HudManager.Instance.ImpostorVentButton.gameObject.SetActive(true);
 		}
 
 		public void OnDestroy()

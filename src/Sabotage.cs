@@ -135,54 +135,6 @@ namespace ShiftSentinel
 			return AmongUsClient.Instance.AmHost || map == MapNames.Polus || map == MapNames.Airship || map == MapNames.Fungle;
 		}
 
-		public static void SabotageSystem(SystemTypes system, int targetClientId = -2)
-		{
-			if(!UpdateSystemsDirectly)
-			{
-				ShipStatus.Instance.RpcUpdateSystem(SystemTypes.Sabotage, (byte)system);
-				return;
-			}
-
-			BatchedMessage batch = new BatchedMessage(targetClientId == -2 ? AmongUsClient.Instance.HostId : targetClientId);
-
-			switch(system)
-			{
-				case SystemTypes.Reactor:
-				case SystemTypes.Laboratory:
-				case SystemTypes.HeliSabotage:
-				case SystemTypes.LifeSupp:
-				case SystemTypes.Comms:
-					batch.QueueUpdateSystem(PlayerControl.LocalPlayer, system, 128);
-					break;
-
-				// Electrical sabotage requires us to update each individual light switch
-				// The following code comes from SabotageSystemType::UpdateSystem
-				case SystemTypes.Electrical:
-					byte amount = 4;
-
-					for(byte i = 0; i < 5; i++)
-					{
-						if(BoolRange.Next(0.5f))
-						{
-							amount |= (byte)(1 << i);
-						}
-					}
-
-					batch.QueueUpdateSystem(PlayerControl.LocalPlayer, SystemTypes.Electrical, (byte)(amount | 128));
-					break;
-
-				case SystemTypes.MushroomMixupSabotage:
-					batch.QueueUpdateSystem(PlayerControl.LocalPlayer, system, (byte)MushroomMixupSabotageSystem.Operation.TriggerSabotage);
-					break;
-
-				default:
-					Shift.Log.LogError($"Attempted to sabotage unknown system {system}");
-					break;
-			}
-
-			batch.FinishBatch();
-		}
-
 		public static void FixSabotage(SystemTypes system, int targetClientId = -2)
 		{
 			BatchedMessage batch = new BatchedMessage(targetClientId == -2 ? AmongUsClient.Instance.HostId : targetClientId);
@@ -267,11 +219,6 @@ namespace ShiftSentinel
 			return activableSystem.IsActive;
 		}
 
-		public static void LockDoor(SystemTypes door)
-		{
-			ShipStatus.Instance.RpcCloseDoorsOfType(door);
-		}
-
 		public static void UnlockDoor(SystemTypes system)
 		{
 			for(byte i = 0; i < ShipStatus.Instance.AllDoors.Count; i++)
@@ -327,15 +274,6 @@ namespace ShiftSentinel
 			}
 		}
 
-		public static void SabotageAll()
-		{
-			Dictionary<string, SystemTypes> sabotages = GetSabotages();
-			foreach(SystemTypes system in sabotages.Values)
-			{
-				SabotageSystem(system);
-			}
-		}
-
 		public static void FixAllSabotages()
 		{
 			Dictionary<string, SystemTypes> sabotages = GetSabotages();
@@ -343,20 +281,6 @@ namespace ShiftSentinel
 			{
 				FixSabotage(system);
 			}
-		}
-
-		public static void LockAll()
-		{
-			Dictionary<string, SystemTypes> doors = GetDoors();
-
-			BatchedMessage batch = new BatchedMessage();
-
-			foreach(SystemTypes door in doors.Values)
-			{
-				batch.QueueCloseDoors(door);
-			}
-
-			batch.FinishBatch();
 		}
 
 		public static void UnlockAll()

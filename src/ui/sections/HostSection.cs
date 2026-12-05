@@ -1,12 +1,9 @@
-﻿using AmongUs.GameOptions;
-using BepInEx.Unity.IL2CPP.Utils.Collections;
-using ShiftSentinel.modules;
+﻿using ShiftSentinel.modules;
 using ShiftSentinel.network;
 using InnerNet;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.ResourceManagement.AsyncOperations;
 
@@ -15,9 +12,6 @@ namespace ShiftSentinel.ui.sections
 	internal class HostSection : Section
 	{
 		public HostSection() : base("Host") { }
-
-		private byte selectedMap = 0;
-		private Controls.PlayerColors selectedColor = 0;
 
 		public static readonly Queue<InnerNetObject> lobbyList = new Queue<InnerNetObject>();
 		public static readonly Queue<InnerNetObject> shipList = new Queue<InnerNetObject>();
@@ -59,129 +53,15 @@ namespace ShiftSentinel.ui.sections
 				ForceStartGame();
 			}
 
-			if(GUILayout.Button("Revive"))
-			{
-				Utilities.RevivePlayer(PlayerControl.LocalPlayer);
-			}
-
-			if(GUILayout.Button("Kill Everyone"))
-			{
-				KillAllPlayers();
-			}
-
-			GUILayout.BeginHorizontal();
-			if(GUILayout.Button("Force Crewmate Victory"))
-			{
-				// Just in case the user has this enabled
-				ModuleManager.disableGameEnd.Enabled = false;
-
-				GameManager.Instance.RpcEndGame(GameOverReason.CrewmatesByTask, false);
-				Shift.notifications.Send("Game Finished", "You ended the game with a crewmate victory.", 5);
-			}
-
-			if(GUILayout.Button("Force Imposter Victory"))
-			{
-				// Just in case the user has this enabled
-				ModuleManager.disableGameEnd.Enabled = false;
-
-				GameManager.Instance.RpcEndGame(GameOverReason.ImpostorsByKill, false);
-				Shift.notifications.Send("Game Finished", "You ended the game with an imposter victory.", 5);
-			}
-			GUILayout.EndHorizontal();
-
-			if(GUILayout.Button("Temp Ban All Players"))
-			{
-				ModuleManager.tempBanAll.Enabled = true;
-			}
-
-			GUILayout.Space(5);
-			GUILayout.Label("Map Spawner:");
-
-			GUILayout.Label($"Selected map: {(MapNames)selectedMap}");
-			selectedMap = (byte)GUILayout.HorizontalSlider(selectedMap, 0, 5);
-
-			GUILayout.BeginHorizontal();
-			if(GUILayout.Button("Despawn Map"))
-			{
-				DespawnMap();
-			}
-
-			if(GUILayout.Button("Spawn Map"))
-			{
-				AmongUsClient.Instance.StartCoroutine(SpawnMap(selectedMap).WrapToIl2Cpp());
-			}
-			GUILayout.EndHorizontal();
-
-			GUILayout.BeginHorizontal();
-			if(GUILayout.Button("Despawn Lobby"))
-			{
-				DespawnLobby();
-			}
-
-			if(GUILayout.Button("Spawn Lobby"))
-			{
-				SpawnLobby();
-			}
-			GUILayout.EndHorizontal();
-
-			GUILayout.Space(5);
-			GUILayout.Label("Assign roles for next round:");
-			Controls.FeatureToggle(ModuleManager.assignRoles, "Enabled");
-			GUILayout.Label($"Role to assign: {ModuleManager.assignRoles.AssignedRole}");
-			ModuleManager.assignRoles.AssignedRole = Controls.HorizontalRoleSlider(ModuleManager.assignRoles.AssignedRole);
-
 			GUILayout.Space(5);
 			GUILayout.Label("Meeting Controls:");
 			Controls.FeatureToggle(ModuleManager.disableMeetings, "Disable Meetings");
-			Controls.FeatureToggle(Shift.routines.reportBodySpam, "Spam Report Bodies");
-			Controls.PlayerSpecificToggle("Vote Immune", ModuleManager.voteImmune, PlayerControl.LocalPlayer);
-			Controls.GlobalPlayerSpecificToggle("Spam Votes", Shift.routines.voteSpammer);
+
 
 			if(GUILayout.Button("Close Meeting"))
 			{
 				CloseMeeting();
 			}
-
-			GUILayout.Space(5);
-			GUILayout.Label("Shapeshift Controls:");
-			if(GUILayout.Button("Shapeshift Everyone Into Me"))
-			{
-				ShapeshiftAll(PlayerControl.LocalPlayer);
-			}
-
-			if(GUILayout.Button("Shapeshift Everyone Into Random"))
-			{
-				PlayerControl target = Utilities.GetRandomPlayer(false, false, false, false);
-				ShapeshiftAll(target);
-			}
-
-			if(GUILayout.Button("Revert All Shapeshifts"))
-			{
-				RevertAllShapeshift();
-			}
-
-			GUILayout.Space(5);
-			GUILayout.Label("Color Controls:");
-
-			GUILayout.Label($"Change everyone's color to: {selectedColor}");
-			selectedColor = Controls.HorizontalColorSlider(selectedColor);
-
-			if(GUILayout.Button("Change Colors"))
-			{
-				BatchedMessage batch = new BatchedMessage();
-
-				foreach(PlayerControl player in PlayerControl.AllPlayerControls)
-				{
-					batch.QueueSetColor(player, (byte)selectedColor);
-				}
-
-				batch.FinishBatch();
-			}
-
-			Controls.GlobalPlayerSpecificToggle("Disco Party", Shift.routines.discoHost);
-
-			GUILayout.Label($"Color randomization delay: {Shift.routines.discoHost.RandomizationDelay:F2}s");
-			Shift.routines.discoHost.RandomizationDelay = GUILayout.HorizontalSlider(Shift.routines.discoHost.RandomizationDelay, 0.1f, 2.0f);
 		}
 
 		private void ForceStartGame()
@@ -211,95 +91,6 @@ namespace ShiftSentinel.ui.sections
 			}
 		}
 
-		private static void KillAllPlayers()
-		{
-			if(PlayerControl.LocalPlayer == null)
-			{
-				Shift.notifications.Send("Murder Player", "This option can only be used inside of a game.");
-				return;
-			}
-
-			bool hasAnticheat = Utilities.IsAnticheatPresent();
-
-			if(hasAnticheat && AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
-			{
-				Shift.notifications.Send("Murder Player", "This feature can only be used once the game has started.");
-				return;
-			}
-
-			if(hasAnticheat && !AmongUsClient.Instance.AmHost)
-			{
-				Shift.notifications.Send("Murder Player", "This feature can only be used if you are the host of the lobby.");
-				return;
-			}
-
-			// On +25 modded protocol lobbies, we are able to send SetColor RPCs as non-host
-			// however we are still affected by message packing limits
-			int packingLimit = AmongUsClient.Instance.GetMaxMessagePackingLimit();
-			BatchedMessage batch = new BatchedMessage();
-
-			foreach(PlayerControl player in PlayerControl.AllPlayerControls)
-			{
-				if(batch.msgCount >= packingLimit)
-				{
-					batch.FinishBatch();
-					batch = new BatchedMessage();
-				}
-
-				batch.QueueMurderPlayer(PlayerControl.LocalPlayer, player, MurderResultFlags.Succeeded);
-			}
-
-			batch.FinishBatch();
-		}
-
-		private static void SpawnLobby()
-		{
-			Shift.Log.LogInfo($"Attempting to spawn lobby");
-
-			if(Utilities.IsAnticheatPresent() && !AmongUsClient.Instance.AmHost)
-			{
-				Shift.notifications.Send("Spawn Lobby", "This feature can only be used if you are the host of the lobby.");
-				return;
-			}
-
-			InnerNetObject lobbyPrefab = AmongUsClient.Instance.NonAddressableSpawnableObjects.First((obj) => obj.SpawnId == (uint)SpawnType.LobbyBehavior);
-			if(lobbyPrefab == null)
-			{
-				Shift.Log.LogError($"Failed to find LobbyBehavior prefab in NonAddressableSpawnableObjects");
-				return;
-			}
-
-			LobbyBehaviour lobby = UnityEngine.Object.Instantiate(lobbyPrefab).Cast<LobbyBehaviour>();
-
-			BatchedMessage batch = new BatchedMessage();
-			batch.QueueSpawn(lobby, -2, SpawnFlags.None);
-			batch.FinishBatch();
-
-			Shift.notifications.Send("Spawn Lobby", "A new instance of the lobby has been spawned.", 5);
-		}
-
-		private static void DespawnLobby()
-		{
-			Shift.Log.LogInfo($"Attempting to despawn lobby");
-
-			if(Utilities.IsAnticheatPresent() && !AmongUsClient.Instance.AmHost)
-			{
-				Shift.notifications.Send("Despawn Lobby", "This feature can only be used if you are the host of the lobby.");
-				return;
-			}
-
-			if(lobbyList.Count == 0)
-			{
-				Shift.notifications.Send("Despawn Lobby", "The lobby map has already been despawned.", 10);
-				return;
-			}
-
-			InnerNetObject lobby = lobbyList.Dequeue();
-			lobby.Despawn();
-
-			Shift.notifications.Send("Despawn Lobby", "The lobby map has been despawned.", 5);
-		}
-
 		public static IEnumerator SpawnMap(byte mapId)
 		{
 			Shift.Log.LogInfo($"Attempting to spawn in map id {mapId}");
@@ -325,28 +116,6 @@ namespace ShiftSentinel.ui.sections
 			Shift.notifications.Send("Spawn Map", $"{(MapNames)mapId} has been spawned.", 5);
 		}
 
-		private static void DespawnMap()
-		{
-			Shift.Log.LogInfo($"Attempting to despawn map");
-
-			if(Utilities.IsAnticheatPresent() && !AmongUsClient.Instance.AmHost)
-			{
-				Shift.notifications.Send("Despawn Map", "This feature can only be used if you are the host of the lobby.");
-				return;
-			}
-
-			if(shipList.Count == 0)
-			{
-				Shift.notifications.Send("Despawn Map", "The current map has already been despawned.", 10);
-				return;
-			}
-
-			InnerNetObject ship = shipList.Dequeue();
-			ship.Despawn();
-
-			Shift.notifications.Send("Despawn Map", "The current map has been despawned.", 5);
-		}
-
 		private void CloseMeeting()
 		{
 			if(Utilities.IsAnticheatPresent() && !AmongUsClient.Instance.AmHost)
@@ -364,112 +133,6 @@ namespace ShiftSentinel.ui.sections
 			BatchedMessage batch = new BatchedMessage();
 			batch.QueueVotingComplete(Array.Empty<MeetingHud.VoterState>(), null, false, false, 0);
 			batch.QueueCloseMeeting();
-			batch.FinishBatch();
-		}
-
-		private static void ShapeshiftAll(PlayerControl target, bool shouldAnimate = true)
-		{
-			bool hasAnticheat = Utilities.IsAnticheatPresent();
-			if(hasAnticheat && !AmongUsClient.Instance.AmHost)
-			{
-				Shift.notifications.Send("Shapeshift Player", "You must be the host of the lobby in order to use this feature.");
-				return;
-			}
-
-			if(hasAnticheat && AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
-			{
-				Shift.notifications.Send("Shapeshift Player", "The game must have started for this option to work.");
-				return;
-			}
-
-			if(hasAnticheat && ModuleManager.npiShim.Enabled)
-			{
-				Shift.notifications.Send("Shapeshift Player", "This feature is unavailable.");
-				return;
-			}
-
-			int packingLimit = AmongUsClient.Instance.GetMaxMessagePackingLimit();
-
-			BatchedMessage batch = new BatchedMessage();
-
-			foreach(PlayerControl victim in PlayerControl.AllPlayerControls)
-			{
-				if((victim == target && victim.shapeshiftTargetPlayerId == -1) || victim.shapeshiftTargetPlayerId == target.PlayerId) continue;
-
-				bool useBypass = hasAnticheat && victim.Data.RoleType != RoleTypes.Shapeshifter;
-				if(batch.msgCount + (useBypass ? 3 : 1) > packingLimit)
-				{
-					batch.FinishBatch();
-					batch = new BatchedMessage();
-				}
-
-				if(useBypass)
-				{
-					RoleTypes currentRole = victim.Data.RoleType;
-
-					batch.QueueSetRole(victim, RoleTypes.Shapeshifter, true);
-					batch.QueueShapeshift(victim, target, shouldAnimate);
-					batch.QueueSetRole(victim, currentRole, true);
-				}
-				else
-				{
-					batch.QueueShapeshift(victim, target, shouldAnimate);
-				}
-			}
-
-			batch.FinishBatch();
-		}
-
-		private static void RevertAllShapeshift(bool shouldAnimate = true)
-		{
-			bool hasAnticheat = Utilities.IsAnticheatPresent();
-			if(hasAnticheat && !AmongUsClient.Instance.AmHost)
-			{
-				Shift.notifications.Send("Shapeshift Player", "You must be the host of the lobby in order to use this feature.");
-				return;
-			}
-
-			if(hasAnticheat && AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
-			{
-				Shift.notifications.Send("Shapeshift Player", "The game must have started for this option to work.");
-				return;
-			}
-
-			if(hasAnticheat && ModuleManager.npiShim.Enabled)
-			{
-				Shift.notifications.Send("Shapeshift Player", "This feature is unavailable.");
-				return;
-			}
-
-			int packingLimit = AmongUsClient.Instance.GetMaxMessagePackingLimit();
-
-			BatchedMessage batch = new BatchedMessage();
-
-			foreach(PlayerControl victim in PlayerControl.AllPlayerControls)
-			{
-				if(victim.shapeshiftTargetPlayerId == -1) continue;
-
-				bool useBypass = hasAnticheat && victim.Data.RoleType != RoleTypes.Shapeshifter;
-				if(batch.msgCount + (useBypass ? 3 : 1) > packingLimit)
-				{
-					batch.FinishBatch();
-					batch = new BatchedMessage();
-				}
-
-				if(useBypass)
-				{
-					RoleTypes currentRole = victim.Data.RoleType;
-
-					batch.QueueSetRole(victim, RoleTypes.Shapeshifter, true);
-					batch.QueueShapeshift(victim, victim, shouldAnimate);
-					batch.QueueSetRole(victim, currentRole, true);
-				}
-				else
-				{
-					batch.QueueShapeshift(victim, victim, shouldAnimate);
-				}
-			}
-
 			batch.FinishBatch();
 		}
 	}

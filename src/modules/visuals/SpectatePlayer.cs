@@ -60,9 +60,6 @@ namespace ShiftSentinel.modules.visuals
 			{
 				FollowerCamera camera = Camera.main.GetComponent<FollowerCamera>();
 				camera.SetTarget(PlayerControl.LocalPlayer);
-
-				bool shouldBeEnabled = !ModuleManager.fullbright.Enabled && !RoleManager.IsGhostRole(PlayerControl.LocalPlayer.Data.RoleType);
-				HudManager.Instance.ShadowQuad.gameObject.SetActive(shouldBeEnabled);
 			}
 
 			EventCoordinator.OnPlayerDisconnect -= OnPlayerDisconnect;

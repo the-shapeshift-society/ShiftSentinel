@@ -8,25 +8,13 @@ namespace ShiftSentinel.routines
 {
 	internal class RoutineManager : MonoBehaviour
 	{
-		public readonly AutoTriggerSporesRoutine autoTriggerSpores = new AutoTriggerSporesRoutine();
-		public readonly DiscoHostRoutine discoHost = new DiscoHostRoutine();
-		public readonly DoorTrollerRoutine doorTroller = new DoorTrollerRoutine();
-		public readonly GlitterBomb glitterBomb = new GlitterBomb();
-		public readonly InfiniteRoleCooldown infiniteRoleCooldown = new InfiniteRoleCooldown();
-		public readonly JailPlayerRoutine jailPlayer = new JailPlayerRoutine();
-		public readonly PetPlayerRoutine petPlayer = new PetPlayerRoutine();
 		public readonly PlayerFollowerRoutine playerFollower = new PlayerFollowerRoutine();
-		public readonly ReportBodySpam reportBodySpam = new ReportBodySpam();
-		public readonly SpamInfluencerCues spamInfluencerCues = new SpamInfluencerCues();
-		public readonly TeleportSpammer teleportSpammer = new TeleportSpammer();
-		public readonly VoteSpammer voteSpammer = new VoteSpammer();
-		public readonly ZiplineSpammer ziplineSpammer = new ZiplineSpammer();
 
 		private readonly Routine[] routineList;
 
 		public RoutineManager()
 		{
-			routineList = [ autoTriggerSpores, discoHost, doorTroller, glitterBomb, infiniteRoleCooldown, jailPlayer, petPlayer, playerFollower, reportBodySpam, spamInfluencerCues, teleportSpammer, voteSpammer, ziplineSpammer ];
+			routineList = [ playerFollower ];
 
 			EventCoordinator.OnDisconnect += OnDisconnect;
 			EventCoordinator.OnGameEnd += OnGameEnd;

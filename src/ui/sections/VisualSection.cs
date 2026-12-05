@@ -1,5 +1,4 @@
 ﻿using ShiftSentinel.modules;
-using UnityEngine;
 
 namespace ShiftSentinel.ui.sections
 {
@@ -12,17 +11,7 @@ namespace ShiftSentinel.ui.sections
 			Controls.FeatureToggle(ModuleManager.skipShhhAnimation, "Skip Shhh Animation");
 			Controls.FeatureToggle(ModuleManager.noSeekerAnimation, "Skip Seeker Animation");
 			Controls.FeatureToggle(ModuleManager.accurateDisconnectReason, "Use more accurate disconnection reasons");
-
-			Controls.FeatureToggle(ModuleManager.fullbright, "Fullbright");
-			Controls.FeatureToggle(ModuleManager.showProtections, "Show Guardian Angel Protections");
-
 			Controls.FeatureToggle(ModuleManager.alwaysVisibleChat, "Always Visible Chat");
-
-			Controls.FeatureToggle(ModuleManager.showGhosts, "Show Ghosts");
-			Controls.FeatureToggle(ModuleManager.showGhostMessages, "Show messages by ghosts");
-
-			Controls.FeatureToggle(ModuleManager.showAnonymousVotes, "Show Anonymous Votes");
-			Controls.FeatureToggle(ModuleManager.realtimeVotes, "Show Realtime Votes");
 		}
 	}
 }

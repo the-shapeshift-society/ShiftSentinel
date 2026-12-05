@@ -2,7 +2,6 @@
 using AmongUs.GameOptions;
 using ShiftSentinel.assets;
 using ShiftSentinel.modules;
-using ShiftSentinel.network;
 using InnerNet;
 using System;
 using System.Collections.Generic;
@@ -46,10 +45,6 @@ namespace ShiftSentinel.ui.sections
 
 		public static PlayerControl selectedPlayer;
 		private Vector2 subsectionScrollVector;
-
-		private Controls.PlayerColors selectedColor = Controls.PlayerColors.Red;
-		private int selectedVent = 0;
-		private uint selectedLevel = 200;
 
 		public override void HandleSubsectionMove(int offset)
 		{
@@ -155,50 +150,8 @@ namespace ShiftSentinel.ui.sections
 			GUILayout.Label(playerInfo);
 
 			Controls.PlayerSpecificToggle("Spectate", ModuleManager.spectatePlayer, target);
-			Controls.PlayerSpecificToggle("Pet Player", Shift.routines.petPlayer, target);
 			Controls.PlayerSpecificToggle("Follow", Shift.routines.playerFollower, target);
-			Controls.PlayerSpecificToggle("Place in Jail", Shift.routines.jailPlayer, target);
-			Controls.PlayerSpecificToggle("Spam Teleports", Shift.routines.teleportSpammer, target);
-
-			if(!hasAnticheat)
-			{
-				Controls.PlayerSpecificToggle("Spam Zipline", Shift.routines.ziplineSpammer, target);
-			}
-
 			Controls.PlayerSpecificToggle("Whisper", ModuleManager.whisper, target);
-
-			GUILayout.BeginHorizontal();
-			if(GUILayout.Button("Teleport"))
-			{
-				// We do not want to use PlayerControl::GetTruePosition() here as it would teleport us to the player's feet
-				Teleporter.TeleportTo(target.transform.position);
-			}
-
-			if(!hasAnticheat && GUILayout.Button("Teleport to Me"))
-			{
-				Teleporter.TeleportPlayerTo(target, PlayerControl.LocalPlayer.transform.position);
-			}
-			GUILayout.EndHorizontal();
-
-			if(!hasAnticheat && GUILayout.Button("Teleport All To"))
-			{
-				Teleporter.TeleportAllTo(target.transform.position);
-			}
-
-			if(GUILayout.Button("Murder"))
-			{
-				AttemptMurder(target);
-			}
-
-			if(GUILayout.Button("Copy Avatar"))
-			{
-				Utilities.CopyPlayer(target);
-			}
-
-			if(GUILayout.Button("Report Body"))
-			{
-				Utilities.AttemptStartMeeting(PlayerControl.LocalPlayer, target.Data);
-			}
 
 			GUILayout.BeginHorizontal();
 			if(GUILayout.Button("Votekick"))
@@ -216,122 +169,10 @@ namespace ShiftSentinel.ui.sections
 
 			SortedList<int, string> vents = MapAssets.GetVents();
 
-			GUILayout.Label($"Teleport player to vent: {vents.GetValueOrDefault(selectedVent, "N/A")}");
-			selectedVent = Controls.HorizontalVentSlider(vents, selectedVent);
-			if(GUILayout.Button("Teleport"))
-			{
-				Teleporter.TeleportToVent(target, selectedVent);
-			}
-
-			GUILayout.Space(5);
-			GUILayout.Label("Host Only Features:" + (AmongUsClient.Instance.AmHost ? "" : "\n(Using these will get you kicked!)"));
-
-			Controls.PlayerSpecificToggle("Auto Report Bodies As", ModuleManager.autoReportBodies, target);
-			Controls.PlayerSpecificToggle("Disco Mode", Shift.routines.discoHost, target);
-			Controls.PlayerSpecificToggle("Infinite Role Cooldown", Shift.routines.infiniteRoleCooldown, target);
-			Controls.PlayerSpecificToggle("Vote Immune", ModuleManager.voteImmune, target);
-			Controls.PlayerSpecificToggle("Spam Votes As", Shift.routines.voteSpammer, target);
-
-			if(GUILayout.Button("Revive Player"))
-			{
-				Utilities.RevivePlayer(target);
-			}
-
-			if(GUILayout.Button("Give Noclip"))
-			{
-				Utilities.GiveNoclip(target);
-			}
-
-			if(GUILayout.Button("Force Meeting As"))
-			{
-				Utilities.AttemptStartMeeting(target, null);
-			}
-
-			GUILayout.BeginHorizontal();
-			if(GUILayout.Button("Force All Votes To"))
-			{
-				ForceAllVotesTo(target);
-			}
-
-			if(GUILayout.Button("Eject"))
-			{
-				EjectPlayer(target);
-			}
-			GUILayout.EndHorizontal();
-
-			if(GUILayout.Button("Frame Shapeshift"))
-			{
-				PlayerControl randomPl = Utilities.GetRandomPlayer(false, false, false, false);
-				Utilities.ShapeshiftPlayer(target, randomPl);
-			}
-
-			if(GUILayout.Button("Frame for Killing All"))
-			{
-				AttemptFrameForKillingAll(target);
-			}
-
-			GUILayout.BeginHorizontal();
-			if(GUILayout.Button("Flood Player with Tasks"))
-			{
-				byte[] tasks = new byte[255];
-
-				for(byte i = 0; i < 255; i++)
-				{
-					tasks[i] = i;
-				}
-
-				AssignTasks(target, tasks);
-			}
-
-			if(GUILayout.Button("Clear Tasks"))
-			{
-				AssignTasks(target, Array.Empty<byte>());
-			}
-			GUILayout.EndHorizontal();
-
 			GUILayout.Space(5);
 			GUILayout.Label("Game Options Modifier:");
 
 			GUILayout.BeginHorizontal();
-			if(GUILayout.Button("Blind"))
-			{
-				IGameOptions gameOptions = GameOptions.CreateCloneOptions(GameManager.Instance.LogicOptions.currentGameOptions);
-				gameOptions.SetFloat(FloatOptionNames.CrewLightMod, -1.0f);
-				gameOptions.SetFloat(FloatOptionNames.ImpostorLightMod, -1.0f);
-
-				GameOptions.SendGameOptionsToClient(gameOptions, target.OwnerId);
-			}
-
-			if(GUILayout.Button("Fullbright"))
-			{
-				IGameOptions gameOptions = GameOptions.CreateCloneOptions(GameManager.Instance.LogicOptions.currentGameOptions);
-				gameOptions.SetFloat(FloatOptionNames.CrewLightMod, 1000f);
-				gameOptions.SetFloat(FloatOptionNames.ImpostorLightMod, 1000f);
-
-				GameOptions.SendGameOptionsToClient(gameOptions, target.OwnerId);
-			}
-			GUILayout.EndHorizontal();
-
-			GUILayout.BeginHorizontal();
-			if(GUILayout.Button("Slow Speed"))
-			{
-				IGameOptions gameOptions = GameOptions.CreateCloneOptions(GameManager.Instance.LogicOptions.currentGameOptions);
-				gameOptions.SetFloat(FloatOptionNames.PlayerSpeedMod, 0.1f);
-
-				GameOptions.SendGameOptionsToClient(gameOptions, target.OwnerId);
-			}
-
-			if(GUILayout.Button("Super Speed"))
-			{
-				// The vanilla anticheat prevents us from being able to exceed speeds greater than 3.0f
-				float maxSpeed = Utilities.IsAnticheatPresent() ? 3.0f : 5.0f;
-
-				IGameOptions gameOptions = GameOptions.CreateCloneOptions(GameManager.Instance.LogicOptions.currentGameOptions);
-				gameOptions.SetFloat(FloatOptionNames.PlayerSpeedMod, maxSpeed);
-
-				GameOptions.SendGameOptionsToClient(gameOptions, target.OwnerId);
-			}
-			GUILayout.EndHorizontal();
 
 			if(GUILayout.Button("Freeze"))
 			{
@@ -341,217 +182,11 @@ namespace ShiftSentinel.ui.sections
 				GameOptions.SendGameOptionsToClient(gameOptions, target.OwnerId);
 			}
 
-			/*
-			// The problem with changing the TaskBarMode is that if we remove the task bar, we are not able to bring it back
-			GUILayout.BeginHorizontal();
-			if(GUILayout.Button("Hide Task Bar"))
-			{
-				IGameOptions gameOptions = GameOptions.CreateCloneOptions(GameManager.Instance.LogicOptions.currentGameOptions);
-				gameOptions.SetInt(Int32OptionNames.TaskBarMode, (int)TaskBarMode.Invisible);
-
-				GameOptions.SendGameOptionsToClient(gameOptions, target.OwnerId);
-			}
-
-			if(GUILayout.Button("Show Task Bar"))
-			{
-				IGameOptions gameOptions = GameOptions.CreateCloneOptions(GameManager.Instance.LogicOptions.currentGameOptions);
-				gameOptions.SetInt(Int32OptionNames.TaskBarMode, (int)TaskBarMode.Normal);
-
-				GameOptions.SendGameOptionsToClient(gameOptions, target.OwnerId);
-			}
-			GUILayout.EndHorizontal();
-			*/
-
 			if(GUILayout.Button("Reset to Defaults"))
 			{
 				IGameOptions gameOptions = GameOptions.CreateCloneOptions(GameManager.Instance.LogicOptions.currentGameOptions);
 				GameOptions.SendGameOptionsToClient(gameOptions, target.OwnerId);
 			}
-
-			GUILayout.Space(5);
-			GUILayout.Label($"Change color to: {selectedColor}");
-			selectedColor = Controls.HorizontalColorSlider(selectedColor);
-
-			if(GUILayout.Button("Set Color"))
-			{
-				target.RpcSetColor((byte)selectedColor);
-			}
-
-			// In SpooferSection we also have buttons such as -100 and +100 for more granular control over the player's level
-			// but looking back I really do not like that code and would rather not duplicate it...
-			GUILayout.Label($"Change level to: {selectedLevel}");
-			selectedLevel = (uint)GUILayout.HorizontalSlider(selectedLevel, 0, 200);
-
-			GUILayout.BeginHorizontal();
-			if(GUILayout.Button("Funny Level"))
-			{
-				selectedLevel = 69420;
-			}
-
-			if(GUILayout.Button("Set Level"))
-			{
-				Utilities.SetPlayerLevel(target, selectedLevel);
-			}
-			GUILayout.EndHorizontal();
-		}
-
-		private void AssignTasks(PlayerControl target, byte[] tasks)
-		{
-			bool hasAnticheat = Utilities.IsAnticheatPresent();
-			if(hasAnticheat && !AmongUsClient.Instance.AmHost)
-			{
-				Shift.notifications.Send("Assign Tasks", "You must be the host of the lobby in order to use this feature.");
-				return;
-			}
-
-			target.Data.RpcSetTasks(tasks);
-
-			Shift.notifications.Send("Assign Tasks", $"Assigned {target.Data.PlayerName} {tasks.Length} tasks.", 5f);
-		}
-
-		private void AttemptMurder(PlayerControl target)
-		{
-			bool hasAnticheat = Utilities.IsAnticheatPresent();
-
-			if(hasAnticheat && AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
-			{
-				Shift.notifications.Send("Murder Player", $"You can only kill players once the game has started.");
-				return;
-			}
-
-			if(AmongUsClient.Instance.AmHost)
-			{
-				Shift.Log.LogInfo($"Attempting to murder {target.Data.PlayerName}, we are the host so we can use the MurderPlayer RPC");
-				PlayerControl.LocalPlayer.RpcMurderPlayer(target, true);
-				Shift.notifications.Send("Murder Player", $"Killed {target.Data.PlayerName}.", 5);
-				return;
-			}
-
-			if(!hasAnticheat)
-			{
-				Shift.Log.LogInfo($"Attempting to murder {target.Data.PlayerName}, we are are in a host-authoritative lobby so we can use the MurderPlayer RPC");
-				PlayerControl.LocalPlayer.RpcMurderPlayer(target, true);
-				Shift.notifications.Send("Murder Player", $"Killed {target.Data.PlayerName}.", 5);
-				return;
-			}
-
-			Shift.Log.LogInfo($"Attempting to kill {target.Data.PlayerName}, we are not the host so we have to use the CheckMurder RPC");
-
-			// The CheckMurder RPC handler will not authorize kills if you are not the imposter, or you are inside a meeting
-			// There are more checks, but I do not think it is worth adding them all here
-			if(!RoleManager.IsImpostorRole(PlayerControl.LocalPlayer.Data.RoleType))
-			{
-				Shift.notifications.Send("Murder Player", "You can only murder players when you are an Impostor, unless you are the host of the lobby.");
-				return;
-			}
-
-			if(MeetingHud.Instance != null)
-			{
-				Shift.notifications.Send("Murder Player", "You can only murder players outside of meetings, unless you are the host of the lobby.");
-				return;
-			}
-
-			Shift.notifications.Send("Murder Player", $"Attempted to kill {target.Data.PlayerName}.", 5);
-			PlayerControl.LocalPlayer.CmdCheckMurder(target);
-		}
-
-		private void ForceAllVotesTo(PlayerControl player)
-		{
-			if(Utilities.IsAnticheatPresent() && !AmongUsClient.Instance.AmHost)
-			{
-				Shift.notifications.Send("Force Votes", "You must be the host of the lobby in order to use this feature.");
-				return;
-			}
-
-			if(MeetingHud.Instance == null)
-			{
-				Shift.notifications.Send("Force Votes", "This option can only be used when there is an active meeting.");
-				return;
-			}
-
-			MeetingHud.VoterState[] array = new MeetingHud.VoterState[PlayerControl.AllPlayerControls.Count];
-
-			for(int i = 0; i < array.Length; i++)
-			{
-				MeetingHud.VoterState state = array[i];
-
-				state.VoterId = (byte)i;
-				state.VotedForId = player.PlayerId;
-
-				array[i] = state;
-			}
-
-			BatchedMessage batch = new BatchedMessage();
-			batch.QueueVotingComplete(array, player.Data, false, false, 0);
-			batch.FinishBatch();
-		}
-
-		private void EjectPlayer(PlayerControl player)
-		{
-			if(Utilities.IsAnticheatPresent() && !AmongUsClient.Instance.AmHost)
-			{
-				Shift.notifications.Send("Eject Player", "You must be the host of the lobby in order to use this feature.");
-				return;
-			}
-
-			BatchedMessage batch = new BatchedMessage();
-
-			if(MeetingHud.Instance == null)
-			{
-				MeetingHud.Instance = UnityEngine.Object.Instantiate<MeetingHud>(HudManager.Instance.MeetingPrefab);
-				batch.QueueSpawn(MeetingHud.Instance, -2, SpawnFlags.None);
-			}
-
-			MeetingHud.VoterState[] votes = Array.Empty<MeetingHud.VoterState>();
-
-			batch.QueueVotingComplete(votes, player.Data, false, false, 0);
-			// If we created a MeetingHud object then it will be destroyed by the RpcClose function
-			batch.QueueCloseMeeting();
-			batch.FinishBatch();
-		}
-
-		private void AttemptFrameForKillingAll(PlayerControl target)
-		{
-			Shift.Log.LogInfo($"Attempting to frame {target.Data.PlayerName} for killing all players...");
-
-			bool hasAnticheat = Utilities.IsAnticheatPresent();
-			if(hasAnticheat && !AmongUsClient.Instance.AmHost)
-			{
-				Shift.notifications.Send("Framer", "You must be the host of the lobby in order to use this option.");
-				return;
-			}
-
-			if(hasAnticheat && AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
-			{
-				Shift.notifications.Send("Framer", "The game must have started for this option for this option to work.");
-				return;
-			}
-
-			if(target != PlayerControl.LocalPlayer)
-			{
-				// On official servers, we are not able to send MurderPlayer RPCs with other player net IDs
-				// so we need to shapeshift into our desired player and kill everyone ourselves
-				Utilities.ShapeshiftPlayer(PlayerControl.LocalPlayer, target, false);
-			}
-
-			BatchedMessage batch = new BatchedMessage();
-			int packingLimit = AmongUsClient.Instance.GetMaxMessagePackingLimit();
-
-			foreach(PlayerControl player in PlayerControl.AllPlayerControls)
-			{
-				if(player == target) continue;
-
-				if(batch.msgCount >= packingLimit)
-				{
-					batch.FinishBatch();
-					batch = new BatchedMessage();
-				}
-
-				batch.QueueMurderPlayer(target, player, MurderResultFlags.Succeeded);
-			}
-
-			batch.FinishBatch();
-			Shift.notifications.Send("Framer", $"Framed {target.Data.PlayerName} for killing all players!");
 		}
 	}
 }

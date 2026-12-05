@@ -32,7 +32,7 @@ namespace ShiftSentinel.ui
 		}
 
 		// UI Section Pane
-		private readonly Section[] sections = { new GeneralSection(), new SelfSection(), new TrollSection(), new SabotageSection(), new HostSection(), new RolesSection(), new PlayersSection(), new MovementSection(), new VisualSection(), new ProtectionsSection(), new AnticheatSection(), new SpooferSection(), new MenuSection() };
+		private readonly Section[] sections = { new GeneralSection(), new SabotageSection(), new HostSection(), new PlayersSection(), new VisualSection(), new ProtectionsSection(), new AnticheatSection(), new MenuSection() };
 		public byte activeTab = 0;
 
 		public static Vector2 SectionListSize

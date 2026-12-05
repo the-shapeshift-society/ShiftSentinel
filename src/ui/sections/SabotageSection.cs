@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace ShiftSentinel.ui.sections
 {
@@ -15,23 +14,6 @@ namespace ShiftSentinel.ui.sections
 			}
 
 			Sabotage.UpdateSystemsDirectly = GUILayout.Toggle(Sabotage.UpdateSystemsDirectly, "Update Sabotage Systems Directly");
-
-			Dictionary<string, SystemTypes> sabotages = Sabotage.GetSabotages();
-			Dictionary<string, SystemTypes> doors = Sabotage.GetDoors();
-
-			GUILayout.BeginHorizontal();
-			if(GUILayout.Button("Sabotage All"))
-			{
-				Sabotage.SabotageAll();
-				Shift.notifications.Send("Sabotage", "All sabotages have been enabled.", 5);
-			}
-
-			if(GUILayout.Button("Close All Doors"))
-			{
-				Sabotage.LockAll();
-				Shift.notifications.Send("Sabotage", "All doors have been closed.", 5);
-			}
-			GUILayout.EndHorizontal();
 
 			GUILayout.BeginHorizontal();
 			if(GUILayout.Button("Fix All Sabotages"))
@@ -53,85 +35,6 @@ namespace ShiftSentinel.ui.sections
 				}
 			}
 			GUILayout.EndHorizontal();
-
-			GUILayout.Space(5);
-			GUILayout.Label("Sabotages:");
-			foreach(var (key, value) in sabotages)
-			{
-				if(GUILayout.Button(key))
-				{
-					HandleSabotage(value);
-				}
-			}
-
-			GUILayout.Label("Close Doors:");
-			if(doors.Count == 0)
-			{
-				GUILayout.Label("This map has no doors that can be closed.");
-			}
-			else
-			{
-				Controls.DrawButtonCell(doors, HandleCloseDoor, 2);
-			}
-		}
-
-		private void HandleSabotage(SystemTypes system)
-		{
-			if(PlayerControl.LocalPlayer == null)
-			{
-				Shift.notifications.Send("Sabotage", "This option can only be used inside of a game.");
-				return;
-			}
-
-			if(ShipStatus.Instance == null)
-			{
-				Shift.notifications.Send("Sabotage", "There must be an instance of ShipStatus for this feature to work.");
-				return;
-			}
-
-			Event currentEvent = Event.current;
-
-			if(currentEvent.button == 0)
-			{
-				Sabotage.SabotageSystem(system);
-				Shift.notifications.Send("Sabotage", $"{system} has been sabotaged.", 5);
-			}
-			else if(currentEvent.button == 1)
-			{
-				Sabotage.FixSabotage(system);
-				Shift.notifications.Send("Sabotage", $"{system} has been fixed.", 5);
-			}
-		}
-
-		private void HandleCloseDoor(SystemTypes door)
-		{
-			if(PlayerControl.LocalPlayer == null)
-			{
-				Shift.notifications.Send("Sabotage", "This option can only be used inside of a game.");
-				return;
-			}
-
-			if(ShipStatus.Instance == null)
-			{
-				Shift.notifications.Send("Sabotage", "There must be an instance of ShipStatus for this feature to work.");
-				return;
-			}
-
-			Event currentEvent = Event.current;
-
-			if(currentEvent.button == 0)
-			{
-				Sabotage.LockDoor(door);
-				return;
-			}
-
-			if(!Sabotage.CanUnlockDoors())
-			{
-				Shift.notifications.Send("Sabotage", "You can only unlock doors if you are the host or if the map is Polus, Airship, or Fungle.");
-				return;
-			}
-
-			Sabotage.UnlockDoor(door);
 		}
 	}
 }
