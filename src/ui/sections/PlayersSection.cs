@@ -123,8 +123,6 @@ namespace ShiftSentinel.ui.sections
 				return;
 			}
 
-			bool hasAnticheat = Utilities.IsAnticheatPresent();
-
 			// If we want to get a player's name, we have to use NetworkedPlayerInfo::PlayerName instead of PlayerControl::name to avoid
 			// getting the incorrect name if the player is shapeshifted to another player
 			string playerInfo =
