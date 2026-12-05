@@ -172,23 +172,11 @@ namespace ShiftSentinel.ui.sections
 			GUILayout.Space(5);
 			GUILayout.Label("Game Options Modifier:");
 
-			GUILayout.BeginHorizontal();
-
-			if(GUILayout.Button("Freeze"))
-			{
-				IGameOptions gameOptions = GameOptions.CreateCloneOptions(GameManager.Instance.LogicOptions.currentGameOptions);
-				gameOptions.SetFloat(FloatOptionNames.PlayerSpeedMod, 0.1e-10f);
-
-				GameOptions.SendGameOptionsToClient(gameOptions, target.OwnerId);
-			}
-
 			if(GUILayout.Button("Reset to Defaults"))
 			{
 				IGameOptions gameOptions = GameOptions.CreateCloneOptions(GameManager.Instance.LogicOptions.currentGameOptions);
 				GameOptions.SendGameOptionsToClient(gameOptions, target.OwnerId);
 			}
-
-			GUILayout.EndHorizontal();
 		}
 	}
 }
